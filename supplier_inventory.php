@@ -35,6 +35,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['add_item'])) {
             $stockStmt->close();
 
             $con->commit();
+            invex_send_telegram_channel('supplier', "[Supplier Product Added] $username added '$productName' ($category) | Stock: $quantityInStock | Price: RM $pricePerUnit");
             header("Location: /supplier_inventory");
             exit();
         } catch (Exception $e) {
@@ -59,6 +60,7 @@ if (isset($_GET['delete_id'])) {
         $deleteStmt->bind_param("i", $deleteId);
         $deleteStmt->execute();
         $deleteStmt->close();
+        invex_send_telegram_channel('supplier', "[Supplier Stock Deleted] $username removed inventory entry #$deleteId.");
         header("Location: /supplier_inventory");
         exit();
     } else {

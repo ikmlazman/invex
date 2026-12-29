@@ -46,6 +46,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['update'])) {
 
         if ($ok) {
             $_SESSION['username'] = $username;
+            invex_send_telegram_channel('supplier', "[Supplier Profile Updated] $supplier_name (@$username) updated their profile.");
             header('Location: /supplier');
             exit();
         } else {

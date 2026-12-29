@@ -36,6 +36,8 @@ if (isset($_POST['submit'])) {
         $upd = $con->prepare("UPDATE `product` SET product_name = ?, category = ?, quantity_in_stock = ?, price_per_unit = ?, last_restocked_date = ?, date_added = ? WHERE product_id = ?");
 
         if ($upd && $upd->bind_param("ssidssi", $product_name, $category, $qtyInt, $priceFloat, $last_restocked_date, $date_added, $product_id) && $upd->execute()) {
+            $actor = $_SESSION['username'] ?? 'Staff';
+            invex_send_telegram_channel('cafe', "[Cafe Product Updated] #$product_id '$product_name' ($category) | Stock: $qtyInt | Price: RM " . number_format($priceFloat, 2) . " | By: $actor");
             header('Location: /displayproduct');
             exit();
         } else {

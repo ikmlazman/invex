@@ -279,18 +279,63 @@ if (!function_exists('invex_db_init')) {
         if ($chatId === null || $chatId === '') {
             $chatId = invex_config('INVEX_TG_CHAT_ID', '');
         }
-        if (empty($message) || empty($token) || empty($chatId)) {
+        $token = trim((string)$token);
+        $chatId = trim((string)$chatId);
+        if (empty($message) || $token === '' || $chatId === '') {
             return false;
         }
-        $url = "https://api.telegram.org/bot" . rawurlencode($token) . "/sendMessage?chat_id=" . urlencode($chatId) . "&text=" . urlencode($message);
+
+        $safeToken = preg_replace('/[^A-Za-z0-9:_-]/', '', $token);
+        $endpoint = "https://api.telegram.org/bot{$safeToken}/sendMessage";
+        $payload = [
+            'chat_id' => $chatId,
+            'text'    => (string)$message,
+        ];
+
+        if (function_exists('curl_init')) {
+            $ch = curl_init($endpoint);
+            curl_setopt($ch, CURLOPT_POST, true);
+            curl_setopt($ch, CURLOPT_POSTFIELDS, http_build_query($payload));
+            curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+            curl_setopt($ch, CURLOPT_CONNECTTIMEOUT, 5);
+            curl_setopt($ch, CURLOPT_TIMEOUT, 8);
+            if (defined('CURL_IPRESOLVE_V4')) {
+                curl_setopt($ch, CURLOPT_IPRESOLVE, CURL_IPRESOLVE_V4);
+            }
+            $res = curl_exec($ch);
+            $curlErr = curl_error($ch);
+            curl_close($ch);
+
+            if ($res === false) {
+                error_log("Invex Telegram cURL error: " . $curlErr);
+                return false;
+            }
+            $decoded = json_decode($res, true);
+            if (!($decoded['ok'] ?? false)) {
+                error_log("Invex Telegram API error: " . ($decoded['description'] ?? $res));
+                return false;
+            }
+            return true;
+        }
+
+        $url = $endpoint . '?' . http_build_query($payload);
         $ctx = stream_context_create([
             'http' => [
-                'timeout' => 3,
+                'timeout' => 8,
                 'ignore_errors' => true
             ]
         ]);
         $res = @file_get_contents($url, false, $ctx);
-        return $res !== false;
+        if ($res === false) {
+            error_log("Invex Telegram HTTP error: failed to reach api.telegram.org");
+            return false;
+        }
+        $decoded = json_decode($res, true);
+        if (!($decoded['ok'] ?? false)) {
+            error_log("Invex Telegram API error: " . ($decoded['description'] ?? $res));
+            return false;
+        }
+        return true;
     }
 
     function invex_send_telegram_channel($channel, $message) {

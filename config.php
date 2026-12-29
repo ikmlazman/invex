@@ -19,10 +19,16 @@ if (!function_exists('invex_config')) {
 
         $envVal = getenv($key);
         if ($envVal !== false && $envVal !== '') {
-            return $envVal;
+            return trim((string)$envVal);
+        }
+        if (isset($_ENV[$key]) && $_ENV[$key] !== '') {
+            return trim((string)$_ENV[$key]);
+        }
+        if (isset($_SERVER[$key]) && $_SERVER[$key] !== '') {
+            return trim((string)$_SERVER[$key]);
         }
         if (array_key_exists($key, $localConfig) && $localConfig[$key] !== '') {
-            return $localConfig[$key];
+            return trim((string)$localConfig[$key]);
         }
         return $default;
     }

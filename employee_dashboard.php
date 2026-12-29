@@ -287,7 +287,7 @@ if ($ordRes) {
             </div>
 
             <form method="POST" action="/manage_orders" style="max-width:100%; padding:0; margin:0 0 12px 0; border:none; box-shadow:none; background:transparent;">
-                <input type="hidden" name="redirect_to" value="employee_dashboard.php">
+                <input type="hidden" name="redirect_to" value="/employee">
                 <div class="bulk-bar">
                     <div style="display:flex; align-items:center; gap:10px;">
                         <input type="checkbox" id="select_all_emp_orders" class="order-chk" onclick="toggleEmployeeOrders(this)">

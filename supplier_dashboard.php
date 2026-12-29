@@ -286,7 +286,7 @@ if (isset($_POST['fetch_orders']) && $_POST['fetch_orders'] === 'true') {
             </div>
             <?php if (count($supplierOrders) > 0): ?>
             <form id="dashSupplierBulkForm" method="POST" action="/supplier_order" style="margin-bottom: 12px;">
-                <input type="hidden" name="redirect_to" value="supplier_dashboard.php">
+                <input type="hidden" name="redirect_to" value="/supplier">
                 <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; padding: 12px 14px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px;">
                     <span style="font-size: 0.85rem; font-weight: 700; color: #334155;">Tick multiple orders below for Bulk Order fulfillment:</span>
                     <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
@@ -351,7 +351,7 @@ if (isset($_POST['fetch_orders']) && $_POST['fetch_orders'] === 'true') {
                             <?php if (!$isDone): ?>
                                 <form method="POST" action="/supplier_order" style="display: flex; gap: 6px; justify-content: center; align-items: center; flex-wrap: wrap;">
                                     <input type="hidden" name="order_id" value="<?php echo $oid; ?>">
-                                    <input type="hidden" name="redirect_to" value="supplier_dashboard.php">
+                                    <input type="hidden" name="redirect_to" value="/supplier">
                                     <input type="text" name="supplier_comment" placeholder="Optional delivery note..." style="width: 170px; padding: 5px 8px; font-size: 0.8rem;">
                                     <button type="submit" name="tick_done" value="1" class="tick-done-btn">
                                         Tick Done
