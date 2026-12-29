@@ -1,0 +1,11 @@
+.git
+.gitignore
+.DS_Store
+config.local.php
+db_schema/
+*.sqlite
+*.sqlite3
+*.db
+*.sql
+*.log
+.env

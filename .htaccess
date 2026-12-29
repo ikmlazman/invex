@@ -1,0 +1,20 @@
+# Disable directory browsing
+Options -Indexes
+
+# Block direct HTTP access to config, deployment files, database dumps, SQLite files, and dotfiles
+<FilesMatch "(^\.|^(config(\.local|\.example)?\.php|Dockerfile|render\.yaml|docker-entrypoint\.sh)$|\.(sql|sqlite|sqlite3|db|log|bak|env)$)">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+# Basic security headers
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>

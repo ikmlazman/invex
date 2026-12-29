@@ -1,0 +1,46 @@
+services:
+  - type: web
+    name: invex-inventory
+    runtime: docker
+    plan: free
+    healthCheckPath: /index.php
+    envVars:
+      # Optional: External MySQL database (if left blank, app falls back to local SQLite)
+      - key: INVEX_DB_HOST
+        sync: false
+      - key: INVEX_DB_USER
+        sync: false
+      - key: INVEX_DB_PASS
+        sync: false
+      - key: INVEX_DB_NAME
+        sync: false
+      # Public Render URL (e.g. https://invex-inventory.onrender.com)
+      - key: INVEX_BASE_URL
+        sync: false
+      # Optional: Override seeded default account passwords on first boot
+      - key: INVEX_DEFAULT_ADMIN_PASS
+        sync: false
+      - key: INVEX_DEFAULT_EMPLOYEE_PASS
+        sync: false
+      - key: INVEX_DEFAULT_SUPPLIER_PASS
+        sync: false
+      # Optional: Telegram notifications
+      - key: INVEX_TG_ADMIN_TOKEN
+        sync: false
+      - key: INVEX_TG_SUPPLIER_TOKEN
+        sync: false
+      - key: INVEX_TG_PRICE_TOKEN
+        sync: false
+      - key: INVEX_TG_CHAT_ID
+        sync: false
+      # Optional: SMTP email for password reset links
+      - key: INVEX_SMTP_HOST
+        value: smtp.gmail.com
+      - key: INVEX_SMTP_PORT
+        value: "587"
+      - key: INVEX_SMTP_USER
+        sync: false
+      - key: INVEX_SMTP_PASS
+        sync: false
+      - key: INVEX_SMTP_FROM
+        sync: false

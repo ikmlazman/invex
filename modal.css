@@ -1,0 +1,70 @@
+@import url('invex.css');
+
+body.modal-open {
+    overflow-y: scroll;
+}
+
+#loginModal, #forgotModal, #signupModal, #logoutModal {
+    transition: all 0.3s ease;
+    padding-top: 5%;
+    background-color: rgba(15, 23, 42, 0.55);
+    backdrop-filter: blur(6px);
+}
+
+.form, .reg_form {
+    --background: #ffffff;
+    --input-focus: #2563eb;
+    --font-color: #0f172a;
+    --font-color-sub: #475569;
+    --bg-color: #f8fafc;
+    --main-color: #cbd5e1;
+    padding: 28px;
+    background: var(--background);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 18px;
+    border-radius: 12px;
+    border: 1px solid var(--main-color);
+    box-shadow: 0 12px 32px -4px rgba(15, 23, 42, 0.15);
+}
+
+.form > input, .signupInput {
+    width: 100%;
+    height: 42px;
+    border-radius: 8px;
+    border: 1px solid var(--main-color);
+    background-color: var(--bg-color);
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--font-color);
+    padding: 8px 14px;
+    outline: none;
+}
+
+.form > input:focus, .signupInput:focus {
+    border-color: var(--input-focus);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+.oauthButton, .authButton {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    height: 42px;
+    border-radius: 8px;
+    border: none;
+    background-color: #2563eb;
+    font-size: 15px;
+    font-weight: 600;
+    color: #ffffff;
+    transition: all 200ms ease;
+    cursor: pointer;
+}
+
+.oauthButton:hover, .authButton:hover {
+    background-color: #1d4ed8;
+}

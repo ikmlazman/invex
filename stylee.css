@@ -1,0 +1,44 @@
+@import url('invex.css');
+
+/* Legacy utility classes harmonized with the Invex user-friendly theme */
+header, .navbar {
+  margin-bottom: 0;
+  border-radius: 0;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.navbar-inverse {
+  border: none;
+  background-color: var(--invex-nav-bg);
+  backdrop-filter: blur(8px);
+}
+
+.navbar-nav li a {
+  color: #e2e8f0 !important;
+  padding: 10px 15px;
+  font-size: 15px;
+  font-family: 'Inter', sans-serif;
+  transition: all 0.2s ease-in-out;
+}
+
+.navbar-nav li a:hover {
+  color: #ffffff !important;
+  background-color: var(--invex-nav-hover);
+  border-radius: 6px;
+}
+
+.box, .card {
+  background: var(--invex-surface);
+  padding: 20px;
+  border-radius: var(--invex-radius);
+  box-shadow: var(--invex-shadow);
+  border: 1px solid var(--invex-border);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--invex-shadow-lg);
+}

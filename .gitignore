@@ -1,0 +1,18 @@
+# Local secrets & environment files
+config.local.php
+.env
+.env.*
+
+# Local databases, SQL dumps & logs
+db_schema/
+*.sqlite
+*.sqlite3
+*.db
+*.sql
+*.log
+
+# OS / IDE clutter
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

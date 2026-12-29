@@ -1,0 +1,52 @@
+@import url('invex.css');
+
+.edit-btn {
+    background-color: var(--invex-primary);
+    color: #ffffff;
+    padding: 6px 14px;
+    border-radius: 6px;
+    border: none;
+    font-weight: 600;
+    transition: all 0.2s ease-in-out;
+}
+
+.edit-btn:hover {
+    background-color: var(--invex-primary-hover);
+    transform: translateY(-1px);
+}
+
+.delete-btn {
+    background-color: var(--invex-danger);
+    color: #ffffff;
+    padding: 6px 14px;
+    border-radius: 6px;
+    border: none;
+    font-weight: 600;
+    transition: all 0.2s ease-in-out;
+}
+
+.delete-btn:hover {
+    background-color: var(--invex-danger-hover);
+    transform: translateY(-1px);
+}
+
+.logoutBtn {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    margin-right: 16px;
+    width: 45px;
+    height: 40px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition-duration: .3s;
+    background-color: var(--invex-danger);
+}
+
+.logoutBtn:hover {
+    width: 120px;
+    background-color: var(--invex-danger-hover);
+}
