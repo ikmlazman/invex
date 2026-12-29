@@ -299,23 +299,25 @@ if (!function_exists('invex_db_init')) {
             curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
             curl_setopt($ch, CURLOPT_CONNECTTIMEOUT, 5);
             curl_setopt($ch, CURLOPT_TIMEOUT, 8);
+            if (defined('CURL_HTTP_VERSION_1_1')) {
+                curl_setopt($ch, CURLOPT_HTTP_VERSION, CURL_HTTP_VERSION_1_1);
+            }
             if (defined('CURL_IPRESOLVE_V4')) {
                 curl_setopt($ch, CURLOPT_IPRESOLVE, CURL_IPRESOLVE_V4);
             }
             $res = curl_exec($ch);
             $curlErr = curl_error($ch);
-            curl_close($ch);
+            $ch = null;
 
-            if ($res === false) {
-                error_log("Invex Telegram cURL error: " . $curlErr);
+            if ($res !== false) {
+                $decoded = json_decode($res, true);
+                if ($decoded['ok'] ?? false) {
+                    return true;
+                }
+                error_log("Invex Telegram API error (cURL): " . ($decoded['description'] ?? $res));
                 return false;
             }
-            $decoded = json_decode($res, true);
-            if (!($decoded['ok'] ?? false)) {
-                error_log("Invex Telegram API error: " . ($decoded['description'] ?? $res));
-                return false;
-            }
-            return true;
+            error_log("Invex Telegram cURL error (falling back to stream): " . $curlErr);
         }
 
         $url = $endpoint . '?' . http_build_query($payload);
