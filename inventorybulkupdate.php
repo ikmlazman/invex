@@ -59,11 +59,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action']) && isset($_
     }
 
     if (!$error) {
-        header('Location: inventorybulk.php');
+        header('Location: /inventorybulk');
         exit();
     }
 } else {
-    header('Location: inventorybulk.php');
+    header('Location: /inventorybulk');
     exit();
 }
 ?>

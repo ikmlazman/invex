@@ -3,7 +3,7 @@ session_start();
 require_once 'connect.php';
 
 if (!isset($_SESSION['logged_in']) || $_SESSION['role'] !== 'supplier') {
-    header('Location: login1.php');
+    header('Location: /login');
     exit();
 }
 
@@ -72,7 +72,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['product_id'], $_POST['
                     invex_send_telegram_channel('price', $message);
 
                     $_SESSION['flash_success'] = "Price for '$productName' updated to RM " . number_format($newPrice, 2) . ".";
-                    header("Location: supplier_dashboard.php");
+                    header("Location: /supplier");
                     exit();
                 } else {
                     $errorMsg = "Database Error updating price: " . invex_error($con);
@@ -236,10 +236,10 @@ if (isset($_POST['fetch_orders']) && $_POST['fetch_orders'] === 'true') {
                 <p>Manage your product pricing, stock availability, and tick incoming café orders as Done.</p>
             </div>
             <div style="display: flex; gap: 10px; flex-wrap: wrap;">
-                <a href="posts.php" class="btn btn-secondary">Post Board</a>
-                <a href="supplier_order.php" class="btn btn-secondary">Full Order Tracking (<?php echo $orderCount; ?>)</a>
-                <a href="supplier_stock_entry.php" class="btn btn-secondary">Update Stock Entry</a>
-                <a href="supplier_inventory.php" class="btn btn-primary">+ Add New Item</a>
+                <a href="/posts" class="btn btn-secondary">Post Board</a>
+                <a href="/supplier_order" class="btn btn-secondary">Full Order Tracking (<?php echo $orderCount; ?>)</a>
+                <a href="/supplier_stock_entry" class="btn btn-secondary">Update Stock Entry</a>
+                <a href="/supplier_inventory" class="btn btn-primary">+ Add New Item</a>
             </div>
         </div>
 
@@ -282,10 +282,10 @@ if (isset($_POST['fetch_orders']) && $_POST['fetch_orders'] === 'true') {
         <div class="invex-card">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; flex-wrap: wrap; gap: 10px;">
                 <h2 style="margin: 0; font-size: 1.25rem;">Incoming Café Orders &amp; Bulk Order Handler</h2>
-                <a href="supplier_order.php" class="btn btn-secondary">Open Detailed Order Tracker &amp; Comments</a>
+                <a href="/supplier_order" class="btn btn-secondary">Open Detailed Order Tracker &amp; Comments</a>
             </div>
             <?php if (count($supplierOrders) > 0): ?>
-            <form id="dashSupplierBulkForm" method="POST" action="supplier_order.php" style="margin-bottom: 12px;">
+            <form id="dashSupplierBulkForm" method="POST" action="/supplier_order" style="margin-bottom: 12px;">
                 <input type="hidden" name="redirect_to" value="supplier_dashboard.php">
                 <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; padding: 12px 14px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px;">
                     <span style="font-size: 0.85rem; font-weight: 700; color: #334155;">Tick multiple orders below for Bulk Order fulfillment:</span>
@@ -349,7 +349,7 @@ if (isset($_POST['fetch_orders']) && $_POST['fetch_orders'] === 'true') {
                         </td>
                         <td>
                             <?php if (!$isDone): ?>
-                                <form method="POST" action="supplier_order.php" style="display: flex; gap: 6px; justify-content: center; align-items: center; flex-wrap: wrap;">
+                                <form method="POST" action="/supplier_order" style="display: flex; gap: 6px; justify-content: center; align-items: center; flex-wrap: wrap;">
                                     <input type="hidden" name="order_id" value="<?php echo $oid; ?>">
                                     <input type="hidden" name="redirect_to" value="supplier_dashboard.php">
                                     <input type="text" name="supplier_comment" placeholder="Optional delivery note..." style="width: 170px; padding: 5px 8px; font-size: 0.8rem;">
@@ -425,7 +425,7 @@ if (isset($_POST['fetch_orders']) && $_POST['fetch_orders'] === 'true') {
                             <td><?php echo htmlspecialchars($row['product_name']); ?></td>
                             <td>RM <?php echo number_format((float)$row['price_per_unit'], 2); ?></td>
                             <td>
-                                <form method="POST" action="supplier_dashboard.php" class="inline-price-form">
+                                <form method="POST" action="/supplier" class="inline-price-form">
                                     <input type="hidden" name="product_id" value="<?php echo $row['product_id']; ?>">
                                     <input type="number" name="new_price" step="0.01" min="0" required placeholder="New Price (RM)">
                                     <button type="submit" class="btn btn-primary">Update Price</button>

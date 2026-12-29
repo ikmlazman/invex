@@ -35,8 +35,8 @@ invex_require_auth(['admin']);
         <div class="toolbar">
             <h1>Manage Users</h1>
             <div style="display: flex; gap: 10px;">
-                <a href="update_users.php" class="btn btn-primary">+ Add User</a>
-                <a href="admin_dashboard.php" class="btn btn-secondary">Back to Admin Dashboard</a>
+                <a href="/update_users" class="btn btn-primary">+ Add User</a>
+                <a href="/admin" class="btn btn-secondary">Back to Admin Dashboard</a>
             </div>
         </div>
 
@@ -70,8 +70,8 @@ invex_require_auth(['admin']);
                         <td>' . htmlspecialchars($mobile) . '</td>
                         <td>' . htmlspecialchars($role) . '</td>
                         <td>
-                            <a href="update.php?updateid=' . $id . '" class="btn btn-primary btn-sm">Update</a>
-                            <a href="delete.php?deleteid=' . $id . '" class="btn btn-danger btn-sm" onclick="return confirm(\'Delete this user?\');">Delete</a>
+                            <a href="/update?updateid=' . $id . '" class="btn btn-primary btn-sm">Update</a>
+                            <a href="/delete?deleteid=' . $id . '" class="btn btn-danger btn-sm" onclick="return confirm(\'Delete this user?\');">Delete</a>
                         </td>
                     </tr>';
                 }

@@ -8,13 +8,13 @@ if (isset($_GET['deleteid'])) {
     if ($id > 0) {
         $stmt = $con->prepare("DELETE FROM `user` WHERE id = ?");
         if ($stmt && $stmt->bind_param("i", $id) && $stmt->execute()) {
-            header('Location: display_user.php');
+            header('Location: /display_user');
             exit();
         }
         die("Error deleting user.");
     }
 }
 
-header('Location: display_user.php');
+header('Location: /display_user');
 exit();
 ?>

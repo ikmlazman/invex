@@ -3,7 +3,7 @@ session_start();
 require_once 'connect.php';
 
 if (!isset($_SESSION['role']) || $_SESSION['role'] != 'admin') {
-    header('Location: login1.php');
+    header('Location: /login');
     exit();
 }
 
@@ -18,7 +18,7 @@ if (isset($_POST['submit'])) {
     $sql->bind_param("sssss", $name, $email, $mobile, $passwordHash, $role);
 
     if ($sql->execute()) {
-        header('Location: display_user.php');
+        header('Location: /display_user');
         exit();
     } else {
         die("Error: " . $sql->error);
@@ -81,7 +81,7 @@ if (isset($_POST['submit'])) {
                 </div>
                 <div style="display: flex; gap: 10px; margin-top: 20px;">
                     <button type="submit" class="btn btn-primary" name="submit" style="flex: 1;">Submit</button>
-                    <a href="display_user.php" class="btn btn-secondary">Cancel</a>
+                    <a href="/display_user" class="btn btn-secondary">Cancel</a>
                 </div>
             </form>
         </div>

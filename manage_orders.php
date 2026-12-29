@@ -3,7 +3,7 @@ session_start();
 require_once 'connect.php';
 
 if (!isset($_SESSION['role'])) {
-    header('Location: login1.php');
+    header('Location: /login');
     exit();
 }
 
@@ -223,7 +223,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['make_order'])) {
                     }
                     invex_send_telegram("New Order [$finalTracking]: '$product_name' (Qty: $quantity_ordered) - Supplier: $supplier_name - Total: RM " . number_format($total_price, 2), $telegram_tokens['supplier']['token'], $telegram_tokens['supplier']['chat_id']);
                     $_SESSION['flash_success'] = "Order placed! Tracking Code: $finalTracking ($quantity_ordered x $product_name).";
-                    header("Location: manage_orders.php");
+                    header("Location: /manage_orders");
                     exit();
                 } else {
                     $errorMsg = "Database Error: " . invex_error($con);
@@ -287,7 +287,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['make_bulk_order'])) {
             $summaryStr = implode(', ', $createdOrders);
             invex_send_telegram("New Bulk Order Placed by $currentUsername: $summaryStr", $telegram_tokens['supplier']['token'], $telegram_tokens['supplier']['chat_id']);
             $_SESSION['flash_success'] = "Bulk Order Created (" . count($createdOrders) . " items): " . $summaryStr;
-            header("Location: manage_orders.php");
+            header("Location: /manage_orders");
             exit();
         } else {
             $errorMsg = "Bulk Order Error: Make sure you entered a quantity greater than 0 for each ticked product.";
@@ -571,7 +571,7 @@ function invex_tracking_step_index($status, $isDone) {
         <!-- Single Order Form -->
         <div class="invex-card" style="margin-bottom: 0;">
             <h2 style="font-size: 1.18rem; margin-bottom: 16px;">Create Single Order</h2>
-            <form action="manage_orders.php" method="post">
+            <form action="/manage_orders" method="post">
                 <div class="form-group">
                     <label for="product_id">Select Product:</label>
                     <select name="product_id" id="product_id" class="form-control" required>
@@ -599,7 +599,7 @@ function invex_tracking_step_index($status, $isDone) {
         <div class="invex-card" style="margin-bottom: 0;">
             <h2 style="font-size: 1.18rem; margin-bottom: 6px;">Create Bulk Order (Tick Multiple Products)</h2>
             <p style="font-size: 0.84rem; color: #64748b; margin-bottom: 12px;">Tick the products you want to order in bulk, enter the quantity for each, and submit together.</p>
-            <form action="manage_orders.php" method="post">
+            <form action="/manage_orders" method="post">
                 <table style="margin: 0 0 14px 0;">
                     <thead>
                         <tr>
@@ -648,7 +648,7 @@ function invex_tracking_step_index($status, $isDone) {
 
         <?php if (count($ordersList) > 0): ?>
         <!-- Bulk Order Status & Tick Form -->
-        <form id="bulkOrdersForm" method="POST" action="manage_orders.php">
+        <form id="bulkOrdersForm" method="POST" action="/manage_orders">
             <div class="bulk-action-bar">
                 <div style="font-size: 0.86rem; font-weight: 700; color: #334155;">
                     Tick orders below to update status or mark as Done in bulk:
@@ -735,7 +735,7 @@ function invex_tracking_step_index($status, $isDone) {
                                     <span class="status-pill low-stock">Pending</span>
                                 <?php endif; ?>
                             </div>
-                            <form method="POST" action="manage_orders.php">
+                            <form method="POST" action="/manage_orders">
                                 <button type="submit" name="tick_single_done" value="<?php echo $oid; ?>" class="tick-btn">
                                     Tick as Done
                                 </button>
@@ -767,7 +767,7 @@ function invex_tracking_step_index($status, $isDone) {
                                 <div style="color: #94a3b8; font-size: 0.78rem;">No comments yet.</div>
                             <?php endif; ?>
 
-                            <form method="POST" action="manage_orders.php" class="inline-comment-form">
+                            <form method="POST" action="/manage_orders" class="inline-comment-form">
                                 <input type="hidden" name="order_id" value="<?php echo $oid; ?>">
                                 <input type="text" name="comment_text" placeholder="Add a comment..." required>
                                 <button type="submit" name="add_order_comment" class="btn btn-secondary">Comment</button>
@@ -776,7 +776,7 @@ function invex_tracking_step_index($status, $isDone) {
                     </td>
                     <?php if ($is_admin): ?>
                     <td>
-                        <a href="delete_order.php?id=<?php echo $oid; ?>" class="btn btn-danger btn-sm" onclick="return confirm('Delete Order #<?php echo $oid; ?>?');">Delete</a>
+                        <a href="/delete_order?id=<?php echo $oid; ?>" class="btn btn-danger btn-sm" onclick="return confirm('Delete Order #<?php echo $oid; ?>?');">Delete</a>
                     </td>
                     <?php endif; ?>
                 </tr>

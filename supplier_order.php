@@ -3,7 +3,7 @@ session_start();
 require_once 'connect.php';
 
 if (!isset($_SESSION['role'])) {
-    header('Location: login1.php');
+    header('Location: /login');
     exit();
 }
 
@@ -429,7 +429,7 @@ function invex_supplier_step_index($status, $isDone) {
             <p class="text-muted">No incoming orders found for your account.</p>
         <?php else: ?>
         <!-- Supplier Bulk Order Fulfillment Bar -->
-        <form id="supplierBulkForm" method="POST" action="supplier_order.php">
+        <form id="supplierBulkForm" method="POST" action="/supplier_order">
             <div class="bulk-action-bar">
                 <div style="font-size: 0.86rem; font-weight: 700; color: #334155;">
                     Bulk Order Handler — Tick multiple orders below to process together:
@@ -514,7 +514,7 @@ function invex_supplier_step_index($status, $isDone) {
                     </td>
                     <td>
                         <?php if (!$isDone): ?>
-                            <form method="POST" action="supplier_order.php" style="margin-bottom: 6px;">
+                            <form method="POST" action="/supplier_order" style="margin-bottom: 6px;">
                                 <input type="hidden" name="order_id" value="<?php echo $oid; ?>">
                                 <button type="submit" name="tick_done" value="1" class="tick-done-btn" onclick="return confirm('Mark Order #<?php echo $oid; ?> as Done (Completed)?');">
                                     Tick Order as Done
@@ -524,7 +524,7 @@ function invex_supplier_step_index($status, $isDone) {
                             <div class="done-badge">[DONE] Order Ticked Done</div>
                         <?php endif; ?>
 
-                        <form method="POST" action="supplier_order.php" class="status-update-form">
+                        <form method="POST" action="/supplier_order" class="status-update-form">
                             <input type="hidden" name="order_id" value="<?php echo $oid; ?>">
                             <select name="status" class="form-control">
                                 <option value="Pending" <?php echo strcasecmp($status, 'Pending') === 0 ? 'selected' : ''; ?>>Pending</option>
@@ -560,7 +560,7 @@ function invex_supplier_step_index($status, $isDone) {
                                 <div style="color: #94a3b8; font-size: 0.78rem;">No comments yet.</div>
                             <?php endif; ?>
 
-                            <form method="POST" action="supplier_order.php" class="inline-comment-form">
+                            <form method="POST" action="/supplier_order" class="inline-comment-form">
                                 <input type="hidden" name="order_id" value="<?php echo $oid; ?>">
                                 <input type="text" name="comment_text" placeholder="Write a comment or delivery note..." required>
                                 <button type="submit" name="add_order_comment" class="btn btn-primary">Post</button>

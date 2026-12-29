@@ -4,7 +4,7 @@ require_once 'connect.php';
 
 // Check if the user is logged in and is a supplier
 if (!isset($_SESSION['role']) || $_SESSION['role'] != 'supplier') {
-    header('Location: login1.php');
+    header('Location: /login');
     exit();
 }
 
@@ -35,7 +35,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['product_id'], $_POST['
 
             echo "<script>
                 alert('Price updated successfully.');
-                window.location.href = 'supplierPriceNotification.php';
+                window.location.href = '/supplierPriceNotification';
             </script>";
             exit();
         } else {
@@ -81,7 +81,7 @@ $result = $stmt->get_result();
         <div class="invex-card">
             <div class="page-toolbar">
                 <h2>Update Product Pricing</h2>
-                <a href="supplier_dashboard.php" class="btn btn-secondary">Back to Dashboard</a>
+                <a href="/supplier" class="btn btn-secondary">Back to Dashboard</a>
             </div>
             <table>
                 <thead>

@@ -5,7 +5,7 @@ if (session_status() === PHP_SESSION_NONE) {
 }
 
 if (!isset($_SESSION['role']) || $_SESSION['role'] != 'supplier') {
-    header('Location: login1.php');
+    header('Location: /login');
     exit();
 }
 
@@ -277,7 +277,7 @@ if ($action === 'csv') {
             <p>Generate, open in browser, print, or download PDF and Excel (CSV) reports for your fulfilled orders and warehouse stock.</p>
         </div>
         <div>
-            <a href="supplier_dashboard.php" class="btn btn-secondary">Back to Dashboard</a>
+            <a href="/supplier" class="btn btn-secondary">Back to Dashboard</a>
         </div>
     </div>
 
@@ -316,7 +316,7 @@ if ($action === 'csv') {
             <div class="alert alert-danger"><?php echo htmlspecialchars($_SESSION['error']); unset($_SESSION['error']); ?></div>
         <?php endif; ?>
 
-        <form method="get" action="report_supplier.php" class="report-filter-form" style="max-width:100%; margin:0 0 22px 0; padding:18px; background:#f8fafc; border:1px solid var(--invex-border); box-shadow:none;">
+        <form method="get" action="/report_supplier" class="report-filter-form" style="max-width:100%; margin:0 0 22px 0; padding:18px; background:#f8fafc; border:1px solid var(--invex-border); box-shadow:none;">
             <div class="report-filter-grid">
                 <div>
                     <label for="report_type">Report Type</label>

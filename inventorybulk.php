@@ -3,7 +3,7 @@ session_start();
 
 // Ensure the user is an admin or employee
 if (!isset($_SESSION['role']) || ($_SESSION['role'] != 'admin' && $_SESSION['role'] != 'employee')) {
-    header('Location: login1.php');
+    header('Location: /login');
     exit();
 }
 
@@ -76,7 +76,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['quantity']) && isset($
     }
 
     if (!$error) {
-        header('Location: inventorybulk.php');
+        header('Location: /inventorybulk');
         exit();
     }
 }
@@ -131,7 +131,7 @@ $result = invex_query($con, $sql);
                 <a href="<?php echo ($_SESSION['role'] == 'admin') ? 'admin_dashboard.php' : 'employee_dashboard.php'; ?>" class="btn btn-secondary">Back to Dashboard</a>
             </div>
 
-            <form action="inventorybulk.php" method="post">
+            <form action="/inventorybulk" method="post">
                 <table>
                     <thead>
                         <tr>

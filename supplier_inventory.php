@@ -3,7 +3,7 @@ session_start();
 require_once 'connect.php';
 
 if (!isset($_SESSION['logged_in']) || $_SESSION['role'] !== 'supplier') {
-    header('Location: login1.php');
+    header('Location: /login');
     exit();
 }
 
@@ -35,7 +35,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['add_item'])) {
             $stockStmt->close();
 
             $con->commit();
-            header("Location: supplier_inventory.php");
+            header("Location: /supplier_inventory");
             exit();
         } catch (Exception $e) {
             $con->rollback();
@@ -59,7 +59,7 @@ if (isset($_GET['delete_id'])) {
         $deleteStmt->bind_param("i", $deleteId);
         $deleteStmt->execute();
         $deleteStmt->close();
-        header("Location: supplier_inventory.php");
+        header("Location: /supplier_inventory");
         exit();
     } else {
         echo "<script>alert('Product not found or unauthorized deletion.');</script>";
@@ -111,7 +111,7 @@ $inventoryResult = $inventoryStmt->get_result();
     <div class="container">
         <div class="page-toolbar">
             <h1>Welcome, <?php echo htmlspecialchars($username); ?></h1>
-            <a href="supplier_dashboard.php" class="btn btn-secondary">Back to Dashboard</a>
+            <a href="/supplier" class="btn btn-secondary">Back to Dashboard</a>
         </div>
 
         <div class="form-container">

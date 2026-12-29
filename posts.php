@@ -21,7 +21,7 @@ if (isset($_SESSION['flash_error'])) {
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['create_post'])) {
     if (empty($_SESSION['logged_in']) || $currentRole === 'guest') {
         $_SESSION['flash_error'] = "Please sign in to publish a post.";
-        header("Location: login1.php");
+        header("Location: /login");
         exit();
     }
     $title = trim($_POST['title'] ?? '');
@@ -48,7 +48,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['create_post'])) {
                 invex_send_telegram_channel('admin', $message);
             }
             $_SESSION['flash_success'] = "Post published successfully.";
-            header("Location: posts.php");
+            header("Location: /posts");
             exit();
         } else {
             $errorMsg = "Failed to publish post: " . invex_error($con);
@@ -60,7 +60,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['create_post'])) {
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['add_post_comment'])) {
     if (empty($_SESSION['logged_in']) || $currentRole === 'guest') {
         $_SESSION['flash_error'] = "Please sign in to add a comment.";
-        header("Location: login1.php");
+        header("Location: /login");
         exit();
     }
     $postId = (int)($_POST['post_id'] ?? 0);
@@ -79,7 +79,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['add_post_comment'])) 
                        VALUES ($postId, '$safeAuthor', '$safeRole', '$safeComment', NOW())";
         if (invex_query($con, $insComment)) {
             $_SESSION['flash_success'] = "Comment added to post.";
-            header("Location: posts.php");
+            header("Location: /posts");
             exit();
         } else {
             $errorMsg = "Database Error saving comment: " . invex_error($con);
@@ -90,7 +90,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['add_post_comment'])) 
 // 3. Handle Deleting a Post (admin or post author only)
 if (isset($_GET['delete_post'])) {
     if (empty($_SESSION['logged_in']) || $currentRole === 'guest') {
-        header("Location: login1.php");
+        header("Location: /login");
         exit();
     }
     $deleteId = (int)$_GET['delete_post'];
@@ -104,7 +104,7 @@ if (isset($_GET['delete_post'])) {
         } else {
             $_SESSION['flash_error'] = "You do not have permission to delete this post.";
         }
-        header("Location: posts.php");
+        header("Location: /posts");
         exit();
     }
 }
@@ -312,7 +312,7 @@ if ($cRes) {
             <!-- Create Post Form -->
             <div class="invex-card" style="margin-bottom: 0;">
                 <h2 style="font-size: 1.2rem; margin-bottom: 16px;">Create New Post</h2>
-                <form method="POST" action="posts.php">
+                <form method="POST" action="/posts">
                     <?php if ($currentRole === 'guest'): ?>
                     <div class="form-group">
                         <label>Your Name</label>
@@ -357,7 +357,7 @@ if ($cRes) {
                     foreach ($categories as $cat):
                         $isActive = ($filterCategory === $cat) ? 'active' : '';
                     ?>
-                        <a href="posts.php?category=<?php echo urlencode($cat); ?>" class="filter-chip <?php echo $isActive; ?>">
+                        <a href="/posts?category=<?php echo urlencode($cat); ?>" class="filter-chip <?php echo $isActive; ?>">
                             <?php echo htmlspecialchars($cat); ?>
                         </a>
                     <?php endforeach; ?>
@@ -384,7 +384,7 @@ if ($cRes) {
                                         </div>
                                     </div>
                                     <?php if ($currentRole === 'admin' || ($currentUsername && $currentUsername === $post['author_name'])): ?>
-                                        <a href="posts.php?delete_post=<?php echo $pid; ?>" class="btn btn-danger btn-sm" onclick="return confirm('Delete this post?');">Delete</a>
+                                        <a href="/posts?delete_post=<?php echo $pid; ?>" class="btn btn-danger btn-sm" onclick="return confirm('Delete this post?');">Delete</a>
                                     <?php endif; ?>
                                 </div>
                                 <p class="post-content"><?php echo htmlspecialchars($post['content']); ?></p>
@@ -404,7 +404,7 @@ if ($cRes) {
                                         <?php endforeach; ?>
                                     <?php endif; ?>
 
-                                    <form method="POST" action="posts.php" class="post-comment-form">
+                                    <form method="POST" action="/posts" class="post-comment-form">
                                         <input type="hidden" name="post_id" value="<?php echo $pid; ?>">
                                         <input type="text" name="comment_text" placeholder="Write a comment or reply..." required>
                                         <button type="submit" name="add_post_comment" class="btn btn-secondary">Comment</button>

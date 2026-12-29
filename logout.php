@@ -12,6 +12,6 @@ if (isset($_COOKIE['username']) && isset($_COOKIE['remember_token'])) {
 }
 
 // Redirect to the login page
-header("Location: login1.php");
+header("Location: /login");
 exit();
 ?>

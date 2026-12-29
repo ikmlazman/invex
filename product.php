@@ -26,7 +26,7 @@ if (isset($_POST['submit'])) {
         $last_restocked_date, $date_added);
     
         if ($stmt->execute()) {
-            header('Location: displayproduct.php');
+            header('Location: /displayproduct');
             exit();
         } else {
             die("Error: " . $stmt->error);
@@ -118,7 +118,7 @@ if (isset($_POST['submit'])) {
                 </div>
                 <div class="form-actions">
                     <button type="submit" class="btn btn-primary" name="submit" style="flex: 1;">Submit Product</button>
-                    <a href="displayproduct.php" class="btn btn-secondary">Cancel</a>
+                    <a href="/displayproduct" class="btn btn-secondary">Cancel</a>
                 </div>
             </form>
         </div>

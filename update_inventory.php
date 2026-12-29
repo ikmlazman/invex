@@ -58,16 +58,16 @@ if (isset($_POST['product_id']) && isset($_POST['quantity'])) {
     }
 
     if ($_SESSION['role'] == 'employee') {
-        header('Location: employee_dashboard.php');
+        header('Location: /employee');
     } elseif ($_SESSION['role'] == 'admin') {
-        header('Location: admin_dashboard.php');
+        header('Location: /admin');
     }
     exit();
 } else {
     if ($_SESSION['role'] == 'employee') {
-        header('Location: employee_dashboard.php');
+        header('Location: /employee');
     } elseif ($_SESSION['role'] == 'admin') {
-        header('Location: admin_dashboard.php');
+        header('Location: /admin');
     }
     exit();
 }

@@ -34,7 +34,7 @@ if (!function_exists('invex_require_auth')) {
             session_start();
         }
         if (empty($_SESSION['role']) || empty($_SESSION['logged_in'])) {
-            header('Location: login1.php');
+            header('Location: /login');
             exit();
         }
         if (!empty($allowedRoles) && !in_array($_SESSION['role'], $allowedRoles, true)) {

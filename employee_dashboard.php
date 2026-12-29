@@ -2,7 +2,7 @@
 session_start();
 
 if (!isset($_SESSION['role']) || $_SESSION['role'] != 'employee') {
-    header('Location: login1.php');
+    header('Location: /login');
     exit();
 }
 
@@ -230,10 +230,10 @@ if ($ordRes) {
                 <p>Welcome, <strong><?php echo htmlspecialchars($_SESSION['username']); ?></strong>. Monitor stock levels, place bulk orders, track supplier deliveries, and process POS sales.</p>
             </div>
             <div class="toolbar-actions">
-                <a href="posts.php" class="btn btn-secondary">Post Board</a>
-                <a href="pos.php" class="btn btn-secondary">POS Terminal</a>
-                <a href="product.php" class="btn btn-secondary">+ Add Product</a>
-                <a href="manage_orders.php" class="btn btn-primary">Create / Bulk Orders</a>
+                <a href="/posts" class="btn btn-secondary">Post Board</a>
+                <a href="/pos" class="btn btn-secondary">POS Terminal</a>
+                <a href="/product" class="btn btn-secondary">+ Add Product</a>
+                <a href="/manage_orders" class="btn btn-primary">Create / Bulk Orders</a>
             </div>
         </div>
 
@@ -282,11 +282,11 @@ if ($ordRes) {
                     </p>
                 </div>
                 <div class="toolbar-actions">
-                    <a href="manage_orders.php" class="btn btn-primary">+ Create Single or Bulk Order</a>
+                    <a href="/manage_orders" class="btn btn-primary">+ Create Single or Bulk Order</a>
                 </div>
             </div>
 
-            <form method="POST" action="manage_orders.php" style="max-width:100%; padding:0; margin:0 0 12px 0; border:none; box-shadow:none; background:transparent;">
+            <form method="POST" action="/manage_orders" style="max-width:100%; padding:0; margin:0 0 12px 0; border:none; box-shadow:none; background:transparent;">
                 <input type="hidden" name="redirect_to" value="employee_dashboard.php">
                 <div class="bulk-bar">
                     <div style="display:flex; align-items:center; gap:10px;">
@@ -378,7 +378,7 @@ if ($ordRes) {
                                         <span style="color:var(--invex-text-muted);">No comments yet</span>
                                     <?php endif; ?>
                                     <div style="margin-top:4px;">
-                                        <a href="manage_orders.php" style="font-size:0.76rem; font-weight:700; color:var(--invex-primary);">Add / View Thread</a>
+                                        <a href="/manage_orders" style="font-size:0.76rem; font-weight:700; color:var(--invex-primary);">Add / View Thread</a>
                                     </div>
                                 </td>
                             </tr>
@@ -397,8 +397,8 @@ if ($ordRes) {
             <div class="section-toolbar">
                 <h2>Inventory Management</h2>
                 <div class="toolbar-actions">
-                    <a href="displayproduct.php" class="btn btn-secondary">Full Product Catalog</a>
-                    <a href="inventorybulk.php" class="btn btn-ikmal">Bulk Update</a>
+                    <a href="/displayproduct" class="btn btn-secondary">Full Product Catalog</a>
+                    <a href="/inventorybulk" class="btn btn-ikmal">Bulk Update</a>
                 </div>
             </div>
 
@@ -438,13 +438,13 @@ if ($ordRes) {
                         <td><?php echo htmlspecialchars($row['supplier_name']); ?></td>
                         <td>
                             <div class="action-cell">
-                                <form action="update_inventory.php" method="post" class="inline-stock-form">
+                                <form action="/update_inventory" method="post" class="inline-stock-form">
                                     <input type="hidden" name="product_id" value="<?php echo $row['product_id']; ?>">
                                     <input type="number" id="add_quantity_<?php echo $row['product_id']; ?>" name="quantity" min="1" placeholder="+ Qty" required>
                                     <button type="submit" name="add" class="btn btn-success">Add</button>
                                 </form>
 
-                                <form action="update_inventory.php" method="post" class="inline-stock-form">
+                                <form action="/update_inventory" method="post" class="inline-stock-form">
                                     <input type="hidden" name="product_id" value="<?php echo $row['product_id']; ?>">
                                     <input type="number" id="deduct_quantity_<?php echo $row['product_id']; ?>" name="quantity" min="1" placeholder="- Qty" required>
                                     <button type="submit" name="deduct" class="btn btn-danger">Deduct</button>

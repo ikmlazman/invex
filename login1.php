@@ -73,11 +73,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && (isset($_POST['submit']) || isset($
             }
 
             if ($role === 'admin') {
-                header('Location: admin_dashboard.php');
+                header('Location: /admin');
             } elseif ($role === 'employee') {
-                header('Location: employee_dashboard.php');
+                header('Location: /employee');
             } elseif ($role === 'supplier') {
-                header('Location: supplier_dashboard.php');
+                header('Location: /supplier');
             }
             exit();
         } else {
@@ -251,7 +251,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && (isset($_POST['submit']) || isset($
                 </div>
             <?php endif; ?>
 
-            <form action="login1.php" method="POST" id="loginForm">
+            <form action="/login" method="POST" id="loginForm">
                 <div class="input-box">
                     <label for="usernameInput">Username</label>
                     <input type="text" id="usernameInput" placeholder="Enter your username" name="username" required>
@@ -280,7 +280,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && (isset($_POST['submit']) || isset($
                 <button type="submit" class="btn btn-primary" name="submit" style="width: 100%; padding: 11px;">Sign In</button>
 
                 <p class="forgot-link">
-                    <a href="forgot_password.php">Forgot Password?</a>
+                    <a href="/forgot_password">Forgot Password?</a>
                 </p>
             </form>
         </div>

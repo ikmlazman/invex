@@ -89,14 +89,14 @@ if ($supRes && ($supRow = invex_fetch_assoc($supRes))) {
                 <button class="btn btn-secondary" data-bs-toggle="modal" data-bs-target="#userManualModal">
                     User Manual
                 </button>
-                <a href="posts.php" class="btn btn-secondary">Post Board</a>
+                <a href="/posts" class="btn btn-secondary">Post Board</a>
                 <?php if (isset($_SESSION['role'])): ?>
                     <?php
                     $portal = ($_SESSION['role'] === 'admin') ? 'admin_dashboard.php' : (($_SESSION['role'] === 'employee') ? 'employee_dashboard.php' : 'supplier_dashboard.php');
                     ?>
                     <a href="<?php echo $portal; ?>" class="btn btn-primary">Open Role Portal</a>
                 <?php else: ?>
-                    <a href="login1.php" class="btn btn-primary">Sign In to Manage</a>
+                    <a href="/login" class="btn btn-primary">Sign In to Manage</a>
                 <?php endif; ?>
             </div>
         </div>
@@ -148,7 +148,7 @@ if ($supRes && ($supRow = invex_fetch_assoc($supRes))) {
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; flex-wrap: wrap; gap: 10px;">
                 <h2 style="font-size: 1.2rem; margin: 0;">Current Inventory Status</h2>
                 <?php if (isset($_SESSION['role']) && in_array($_SESSION['role'], ['admin', 'employee'], true)): ?>
-                    <a href="displayproduct.php" class="btn btn-secondary">Manage Full Catalog</a>
+                    <a href="/displayproduct" class="btn btn-secondary">Manage Full Catalog</a>
                 <?php endif; ?>
             </div>
             <table style="margin: 0;">
@@ -299,7 +299,7 @@ if ($supRes && ($supRow = invex_fetch_assoc($supRes))) {
         });
 
         function fetchData() {
-            fetch('fetch_data.php')
+            fetch('/fetch_data')
                 .then(response => response.json())
                 .then(data => {
                     if (Array.isArray(data) && data.length > 0) {

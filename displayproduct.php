@@ -43,12 +43,12 @@ invex_require_auth(['admin', 'employee', 'supplier']);
         <div class="toolbar">
             <h1>Product Inventory Catalog</h1>
             <div style="display: flex; gap: 10px;">
-                <a href="product.php" class="btn btn-primary">+ Add Product</a>
+                <a href="/product" class="btn btn-primary">+ Add Product</a>
                 <?php 
                 if (isset($_SESSION['role']) && $_SESSION['role'] === 'admin') {
-                    echo '<a href="admin_dashboard.php" class="btn btn-secondary">Back to Admin Dashboard</a>';
+                    echo '<a href="/admin" class="btn btn-secondary">Back to Admin Dashboard</a>';
                 } else {
-                    echo '<a href="employee_dashboard.php" class="btn btn-secondary">Back to User Dashboard</a>';
+                    echo '<a href="/employee" class="btn btn-secondary">Back to User Dashboard</a>';
                 }
                 ?>
             </div>
@@ -90,8 +90,8 @@ invex_require_auth(['admin', 'employee', 'supplier']);
                         <td>' . htmlspecialchars($row['date_added']) . '</td>
                         <td>
                             <div class="ops-group">
-                                <a href="updateproduct.php?updateproduct_id=' . $row['product_id'] . '" class="btn btn-primary btn-sm">Update</a>
-                                <a href="deleteproduct.php?deleteproduct_id=' . $row['product_id'] . '" class="btn btn-danger btn-sm">Delete</a>
+                                <a href="/updateproduct?updateproduct_id=' . $row['product_id'] . '" class="btn btn-primary btn-sm">Update</a>
+                                <a href="/deleteproduct?deleteproduct_id=' . $row['product_id'] . '" class="btn btn-danger btn-sm">Delete</a>
                             </div>
                         </td>
                     </tr>';

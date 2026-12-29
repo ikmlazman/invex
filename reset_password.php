@@ -126,10 +126,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['reset_password'])) {
             <?php if ($successMessage !== ''): ?>
                 <div class="alert alert-success"><?php echo htmlspecialchars($successMessage); ?></div>
                 <div style="margin-top: 16px;">
-                    <a href="login1.php" class="btn btn-primary" style="width: 100%;">Proceed to Login</a>
+                    <a href="/login" class="btn btn-primary" style="width: 100%;">Proceed to Login</a>
                 </div>
             <?php elseif ($matchedUser): ?>
-                <form action="reset_password.php" method="POST" style="max-width:100%; margin:0; padding:0; border:none; box-shadow:none; background:transparent;">
+                <form action="/reset_password" method="POST" style="max-width:100%; margin:0; padding:0; border:none; box-shadow:none; background:transparent;">
                     <input type="hidden" name="token" value="<?php echo htmlspecialchars($token); ?>">
                     <input type="hidden" name="role" value="<?php echo htmlspecialchars($role); ?>">
 
@@ -147,8 +147,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['reset_password'])) {
 
             <?php if ($successMessage === ''): ?>
                 <div style="margin-top: 14px; display:flex; gap:10px;">
-                    <a href="forgot_password.php" class="btn btn-secondary" style="flex:1;">Request New Link</a>
-                    <a href="login1.php" class="btn btn-secondary" style="flex:1;">Back to Login</a>
+                    <a href="/forgot_password" class="btn btn-secondary" style="flex:1;">Request New Link</a>
+                    <a href="/login" class="btn btn-secondary" style="flex:1;">Back to Login</a>
                 </div>
             <?php endif; ?>
         </div>

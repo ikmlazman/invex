@@ -3,7 +3,7 @@ session_start();
 require_once 'connect.php';
 
 if (!isset($_SESSION['role'])) {
-    header('Location: login1.php');
+    header('Location: /login');
     exit();
 }
 
@@ -57,7 +57,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST' && $is_admin) {
     $notification_message = "Order Updated: Product ID $product_id has been added with $quantity_to_add units. New stock level: $new_quantity_in_stock.";
     sendTelegramNotification($notification_message);
 
-    header("Location: manage_orders.php");
+    header("Location: /manage_orders");
     exit();
 }
 ?>
@@ -92,7 +92,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST' && $is_admin) {
         <h1 style="text-align: center; font-size: 1.75rem; margin-bottom: 24px;">Edit Order</h1>
 
         <?php if ($order): ?>
-        <form action="edit_order.php" method="post">
+        <form action="/edit_order" method="post">
             <input type="hidden" name="order_id" value="<?php echo htmlspecialchars($order['order_id']); ?>">
             <div class="form-group">
                 <label for="product_id">Product ID:</label>
@@ -120,13 +120,13 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST' && $is_admin) {
             </div>
             <div style="display: flex; gap: 10px; margin-top: 20px;">
                 <button type="submit" class="btn btn-primary" style="flex: 1;">Update Order</button>
-                <a href="manage_orders.php" class="btn btn-secondary">Cancel</a>
+                <a href="/manage_orders" class="btn btn-secondary">Cancel</a>
             </div>
         </form>
         <?php else: ?>
         <p class="text-center">No order found with the given ID.</p>
         <div style="text-align: center;">
-            <a href="manage_orders.php" class="btn btn-primary">Back to Manage Orders</a>
+            <a href="/manage_orders" class="btn btn-primary">Back to Manage Orders</a>
         </div>
         <?php endif; ?>
     </div>

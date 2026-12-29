@@ -5,7 +5,7 @@ if (session_status() === PHP_SESSION_NONE) {
 }
 
 if (!isset($_SESSION['role']) || !in_array($_SESSION['role'], ['admin', 'employee'])) {
-    header('Location: login1.php');
+    header('Location: /login');
     exit();
 }
 
@@ -247,7 +247,7 @@ if ($action === 'delete' && $reportType === 'orders') {
     } else {
         $_SESSION['error'] = 'Error deleting data: ' . invex_error($con);
     }
-    header("Location: report.php");
+    header("Location: /report");
     exit();
 }
 ?>
@@ -344,7 +344,7 @@ if ($action === 'delete' && $reportType === 'orders') {
             <div class="alert alert-danger"><?php echo htmlspecialchars($_SESSION['error']); unset($_SESSION['error']); ?></div>
         <?php endif; ?>
 
-        <form method="get" action="report.php" class="report-filter-form" style="max-width:100%; margin:0 0 22px 0; padding:18px; background:#f8fafc; border:1px solid var(--invex-border); box-shadow:none;">
+        <form method="get" action="/report" class="report-filter-form" style="max-width:100%; margin:0 0 22px 0; padding:18px; background:#f8fafc; border:1px solid var(--invex-border); box-shadow:none;">
             <div class="report-filter-grid">
                 <div>
                     <label for="report_type">Report Type</label>

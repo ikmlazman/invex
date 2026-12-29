@@ -3,7 +3,7 @@ session_start();
 require_once 'connect.php';
 
 if (!isset($_SESSION['logged_in']) || $_SESSION['role'] !== 'supplier') {
-    header('Location: login1.php');
+    header('Location: /login');
     exit();
 }
 
@@ -95,7 +95,7 @@ $stockResult = $stockStmt->get_result();
 <div class="container">
     <div class="page-toolbar">
         <h2>Manage Stock Availability</h2>
-        <a href="supplier_dashboard.php" class="btn btn-secondary">Back to Dashboard</a>
+        <a href="/supplier" class="btn btn-secondary">Back to Dashboard</a>
     </div>
 
     <?php if ($message): ?>
@@ -105,7 +105,7 @@ $stockResult = $stockStmt->get_result();
     <?php endif; ?>
 
     <div class="form-container">
-        <form method="POST" action="supplier_stock_entry.php" class="stock-form">
+        <form method="POST" action="/supplier_stock_entry" class="stock-form">
             <div>
                 <label for="product_id">Select Product:</label>
                 <select id="product_id" name="product_id" required>
@@ -146,7 +146,7 @@ $stockResult = $stockStmt->get_result();
                     <td><?php echo htmlspecialchars($stock['product_name']); ?></td>
                     <td><?php echo $stock['quantity_in_stock']; ?></td>
                     <td>
-                        <a href="supplier_stock_entry.php?delete_id=<?php echo $stock['product_id']; ?>" onclick="return confirm('Are you sure you want to delete this stock entry?');" class="btn btn-danger btn-sm">
+                        <a href="/supplier_stock_entry?delete_id=<?php echo $stock['product_id']; ?>" onclick="return confirm('Are you sure you want to delete this stock entry?');" class="btn btn-danger btn-sm">
                             Delete
                         </a>
                     </td>

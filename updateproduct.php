@@ -36,7 +36,7 @@ if (isset($_POST['submit'])) {
         $upd = $con->prepare("UPDATE `product` SET product_name = ?, category = ?, quantity_in_stock = ?, price_per_unit = ?, last_restocked_date = ?, date_added = ? WHERE product_id = ?");
 
         if ($upd && $upd->bind_param("ssidssi", $product_name, $category, $qtyInt, $priceFloat, $last_restocked_date, $date_added, $product_id) && $upd->execute()) {
-            header('Location: displayproduct.php');
+            header('Location: /displayproduct');
             exit();
         } else {
             die("Error updating record: " . invex_error($con));
@@ -107,7 +107,7 @@ if (isset($_POST['submit'])) {
                 </div>
                 <div style="display: flex; gap: 10px; margin-top: 20px;">
                     <button type="submit" class="btn btn-primary" name="submit" style="flex: 1;">Update Product</button>
-                    <a href="displayproduct.php" class="btn btn-secondary">Cancel</a>
+                    <a href="/displayproduct" class="btn btn-secondary">Cancel</a>
                 </div>
             </form>
         </div>

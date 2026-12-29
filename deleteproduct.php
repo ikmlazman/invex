@@ -19,7 +19,7 @@ if (isset($_GET['deleteproduct_id'])) {
     // Now delete the product from the product table
     $stmt = $con->prepare("DELETE FROM product WHERE product_id = ?");
     if ($stmt && $stmt->bind_param("i", $product_id) && $stmt->execute()) {
-        header('Location: displayproduct.php');
+        header('Location: /displayproduct');
         exit();
     } else {
         die("Error deleting product: " . invex_error($con));

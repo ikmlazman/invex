@@ -27,16 +27,16 @@ if (!function_exists('invex_svg_icon')) {
     }
 }
 
-$rolePortalUrl = 'login1.php';
+$rolePortalUrl = '/login';
 $roleLabel = 'Guest';
 if ($currentRole === 'admin') {
-    $rolePortalUrl = 'admin_dashboard.php';
+    $rolePortalUrl = '/admin';
     $roleLabel = 'Admin';
 } elseif ($currentRole === 'employee') {
-    $rolePortalUrl = 'employee_dashboard.php';
+    $rolePortalUrl = '/employee';
     $roleLabel = 'Employee';
 } elseif ($currentRole === 'supplier') {
-    $rolePortalUrl = 'supplier_dashboard.php';
+    $rolePortalUrl = '/supplier';
     $roleLabel = 'Supplier';
 }
 
@@ -680,9 +680,9 @@ body {
                     <span class="invex-caret"></span>
                 </button>
                 <div class="invex-nav-children">
-                    <a href="admin_dashboard.php" class="invex-nav-child <?php echo invex_nav_active(['admin_dashboard.php', 'testadmin_dashboard.php'], $currentPage); ?>">Admin Dashboard</a>
-                    <a href="dashboard.php" class="invex-nav-child <?php echo invex_nav_active(['dashboard.php', 'graph.php'], $currentPage); ?>">Live Stock Analytics</a>
-                    <a href="index.php" class="invex-nav-child <?php echo invex_nav_active(['index.php', 'indexphplama.php'], $currentPage); ?>">Home Overview</a>
+                    <a href="/admin" class="invex-nav-child <?php echo invex_nav_active(['admin_dashboard.php', 'testadmin_dashboard.php'], $currentPage); ?>">Admin Dashboard</a>
+                    <a href="/dashboard" class="invex-nav-child <?php echo invex_nav_active(['dashboard.php', 'graph.php'], $currentPage); ?>">Live Stock Analytics</a>
+                    <a href="/" class="invex-nav-child <?php echo invex_nav_active(['index.php', 'indexphplama.php'], $currentPage); ?>">Home Overview</a>
                 </div>
             </div>
 
@@ -693,9 +693,9 @@ body {
                     <span class="invex-caret"></span>
                 </button>
                 <div class="invex-nav-children">
-                    <a href="displayproduct.php" class="invex-nav-child <?php echo invex_nav_active(['displayproduct.php', 'updateproduct.php', 'display_inventory.php'], $currentPage); ?>">Product Catalog</a>
-                    <a href="product.php" class="invex-nav-child <?php echo invex_nav_active('product.php', $currentPage); ?>">Add New Product</a>
-                    <a href="inventorybulk.php" class="invex-nav-child <?php echo invex_nav_active('inventorybulk.php', $currentPage); ?>">Bulk Stock Update</a>
+                    <a href="/displayproduct" class="invex-nav-child <?php echo invex_nav_active(['displayproduct.php', 'updateproduct.php', 'display_inventory.php'], $currentPage); ?>">Product Catalog</a>
+                    <a href="/product" class="invex-nav-child <?php echo invex_nav_active('product.php', $currentPage); ?>">Add New Product</a>
+                    <a href="/inventorybulk" class="invex-nav-child <?php echo invex_nav_active('inventorybulk.php', $currentPage); ?>">Bulk Stock Update</a>
                 </div>
             </div>
 
@@ -706,8 +706,8 @@ body {
                     <span class="invex-caret"></span>
                 </button>
                 <div class="invex-nav-children">
-                    <a href="manage_orders.php" class="invex-nav-child <?php echo invex_nav_active(['manage_orders.php', 'edit_order.php', 'testmanage_orders.php'], $currentPage); ?>">Manage &amp; Bulk Orders</a>
-                    <a href="pos.php" class="invex-nav-child <?php echo invex_nav_active('pos.php', $currentPage); ?>">POS Checkout Terminal</a>
+                    <a href="/manage_orders" class="invex-nav-child <?php echo invex_nav_active(['manage_orders.php', 'edit_order.php', 'testmanage_orders.php'], $currentPage); ?>">Manage &amp; Bulk Orders</a>
+                    <a href="/pos" class="invex-nav-child <?php echo invex_nav_active('pos.php', $currentPage); ?>">POS Checkout Terminal</a>
                 </div>
             </div>
 
@@ -718,12 +718,12 @@ body {
                     <span class="invex-caret"></span>
                 </button>
                 <div class="invex-nav-children">
-                    <a href="report.php" class="invex-nav-child <?php echo invex_nav_active('report.php', $currentPage); ?>">Report Generator</a>
+                    <a href="/report" class="invex-nav-child <?php echo invex_nav_active('report.php', $currentPage); ?>">Report Generator</a>
                     <div class="invex-nav-subbranch">
                         <span class="invex-nav-sublabel">Direct Exports</span>
-                        <a href="report.php?report_type=orders&amp;timeframe=all&amp;action=open_pdf" target="_blank" class="invex-nav-child">Open Orders PDF</a>
-                        <a href="report.php?report_type=inventory&amp;timeframe=all&amp;action=open_pdf" target="_blank" class="invex-nav-child">Open Inventory PDF</a>
-                        <a href="report.php?report_type=inventory&amp;timeframe=all&amp;action=csv" class="invex-nav-child">Export Stock CSV</a>
+                        <a href="/report?report_type=orders&amp;timeframe=all&amp;action=open_pdf" target="_blank" class="invex-nav-child">Open Orders PDF</a>
+                        <a href="/report?report_type=inventory&amp;timeframe=all&amp;action=open_pdf" target="_blank" class="invex-nav-child">Open Inventory PDF</a>
+                        <a href="/report?report_type=inventory&amp;timeframe=all&amp;action=csv" class="invex-nav-child">Export Stock CSV</a>
                     </div>
                 </div>
             </div>
@@ -735,9 +735,9 @@ body {
                     <span class="invex-caret"></span>
                 </button>
                 <div class="invex-nav-children">
-                    <a href="add_supplier.php" class="invex-nav-child <?php echo invex_nav_active('add_supplier.php', $currentPage); ?>">Manage Suppliers</a>
-                    <a href="add_employee.php" class="invex-nav-child <?php echo invex_nav_active('add_employee.php', $currentPage); ?>">Manage Employees</a>
-                    <a href="add_admin.php" class="invex-nav-child <?php echo invex_nav_active(['add_admin.php', 'display_user.php', 'update_users.php', 'update.php'], $currentPage); ?>">Manage Admins</a>
+                    <a href="/add_supplier" class="invex-nav-child <?php echo invex_nav_active('add_supplier.php', $currentPage); ?>">Manage Suppliers</a>
+                    <a href="/add_employee" class="invex-nav-child <?php echo invex_nav_active('add_employee.php', $currentPage); ?>">Manage Employees</a>
+                    <a href="/add_admin" class="invex-nav-child <?php echo invex_nav_active(['add_admin.php', 'display_user.php', 'update_users.php', 'update.php'], $currentPage); ?>">Manage Admins</a>
                 </div>
             </div>
 
@@ -748,10 +748,10 @@ body {
                     <span class="invex-caret"></span>
                 </button>
                 <div class="invex-nav-children">
-                    <a href="posts.php" class="invex-nav-child <?php echo invex_nav_active('posts.php', $currentPage); ?>">Post &amp; Notice Board</a>
-                    <a href="user_manual.php" class="invex-nav-child <?php echo invex_nav_active('user_manual.php', $currentPage); ?>">User Manual</a>
-                    <a href="contact.php" class="invex-nav-child <?php echo invex_nav_active('contact.php', $currentPage); ?>">Contact Support</a>
-                    <a href="aboutus.php" class="invex-nav-child <?php echo invex_nav_active('aboutus.php', $currentPage); ?>">About Invex</a>
+                    <a href="/posts" class="invex-nav-child <?php echo invex_nav_active('posts.php', $currentPage); ?>">Post &amp; Notice Board</a>
+                    <a href="/user_manual" class="invex-nav-child <?php echo invex_nav_active('user_manual.php', $currentPage); ?>">User Manual</a>
+                    <a href="/contact" class="invex-nav-child <?php echo invex_nav_active('contact.php', $currentPage); ?>">Contact Support</a>
+                    <a href="/aboutus" class="invex-nav-child <?php echo invex_nav_active('aboutus.php', $currentPage); ?>">About Invex</a>
                 </div>
             </div>
 
@@ -771,9 +771,9 @@ body {
                     <span class="invex-caret"></span>
                 </button>
                 <div class="invex-nav-children">
-                    <a href="employee_dashboard.php" class="invex-nav-child <?php echo invex_nav_active('employee_dashboard.php', $currentPage); ?>">Staff Dashboard</a>
-                    <a href="dashboard.php" class="invex-nav-child <?php echo invex_nav_active(['dashboard.php', 'graph.php'], $currentPage); ?>">Live Stock Analytics</a>
-                    <a href="index.php" class="invex-nav-child <?php echo invex_nav_active(['index.php', 'indexphplama.php'], $currentPage); ?>">Home Overview</a>
+                    <a href="/employee" class="invex-nav-child <?php echo invex_nav_active('employee_dashboard.php', $currentPage); ?>">Staff Dashboard</a>
+                    <a href="/dashboard" class="invex-nav-child <?php echo invex_nav_active(['dashboard.php', 'graph.php'], $currentPage); ?>">Live Stock Analytics</a>
+                    <a href="/" class="invex-nav-child <?php echo invex_nav_active(['index.php', 'indexphplama.php'], $currentPage); ?>">Home Overview</a>
                 </div>
             </div>
 
@@ -784,9 +784,9 @@ body {
                     <span class="invex-caret"></span>
                 </button>
                 <div class="invex-nav-children">
-                    <a href="displayproduct.php" class="invex-nav-child <?php echo invex_nav_active(['displayproduct.php', 'updateproduct.php', 'display_inventory.php'], $currentPage); ?>">Product Catalog</a>
-                    <a href="product.php" class="invex-nav-child <?php echo invex_nav_active('product.php', $currentPage); ?>">Add New Product</a>
-                    <a href="inventorybulk.php" class="invex-nav-child <?php echo invex_nav_active('inventorybulk.php', $currentPage); ?>">Bulk Stock Update</a>
+                    <a href="/displayproduct" class="invex-nav-child <?php echo invex_nav_active(['displayproduct.php', 'updateproduct.php', 'display_inventory.php'], $currentPage); ?>">Product Catalog</a>
+                    <a href="/product" class="invex-nav-child <?php echo invex_nav_active('product.php', $currentPage); ?>">Add New Product</a>
+                    <a href="/inventorybulk" class="invex-nav-child <?php echo invex_nav_active('inventorybulk.php', $currentPage); ?>">Bulk Stock Update</a>
                 </div>
             </div>
 
@@ -797,8 +797,8 @@ body {
                     <span class="invex-caret"></span>
                 </button>
                 <div class="invex-nav-children">
-                    <a href="manage_orders.php" class="invex-nav-child <?php echo invex_nav_active(['manage_orders.php', 'edit_order.php', 'testmanage_orders.php'], $currentPage); ?>">Manage &amp; Bulk Orders</a>
-                    <a href="pos.php" class="invex-nav-child <?php echo invex_nav_active('pos.php', $currentPage); ?>">POS Checkout Terminal</a>
+                    <a href="/manage_orders" class="invex-nav-child <?php echo invex_nav_active(['manage_orders.php', 'edit_order.php', 'testmanage_orders.php'], $currentPage); ?>">Manage &amp; Bulk Orders</a>
+                    <a href="/pos" class="invex-nav-child <?php echo invex_nav_active('pos.php', $currentPage); ?>">POS Checkout Terminal</a>
                 </div>
             </div>
 
@@ -809,11 +809,11 @@ body {
                     <span class="invex-caret"></span>
                 </button>
                 <div class="invex-nav-children">
-                    <a href="report.php" class="invex-nav-child <?php echo invex_nav_active('report.php', $currentPage); ?>">Report Generator</a>
+                    <a href="/report" class="invex-nav-child <?php echo invex_nav_active('report.php', $currentPage); ?>">Report Generator</a>
                     <div class="invex-nav-subbranch">
                         <span class="invex-nav-sublabel">Direct Exports</span>
-                        <a href="report.php?report_type=orders&amp;timeframe=all&amp;action=open_pdf" target="_blank" class="invex-nav-child">Open Orders PDF</a>
-                        <a href="report.php?report_type=inventory&amp;timeframe=all&amp;action=open_pdf" target="_blank" class="invex-nav-child">Open Inventory PDF</a>
+                        <a href="/report?report_type=orders&amp;timeframe=all&amp;action=open_pdf" target="_blank" class="invex-nav-child">Open Orders PDF</a>
+                        <a href="/report?report_type=inventory&amp;timeframe=all&amp;action=open_pdf" target="_blank" class="invex-nav-child">Open Inventory PDF</a>
                     </div>
                 </div>
             </div>
@@ -825,10 +825,10 @@ body {
                     <span class="invex-caret"></span>
                 </button>
                 <div class="invex-nav-children">
-                    <a href="posts.php" class="invex-nav-child <?php echo invex_nav_active('posts.php', $currentPage); ?>">Post &amp; Notice Board</a>
-                    <a href="user_manual.php" class="invex-nav-child <?php echo invex_nav_active('user_manual.php', $currentPage); ?>">User Manual</a>
-                    <a href="contact.php" class="invex-nav-child <?php echo invex_nav_active('contact.php', $currentPage); ?>">Contact Support</a>
-                    <a href="aboutus.php" class="invex-nav-child <?php echo invex_nav_active('aboutus.php', $currentPage); ?>">About Invex</a>
+                    <a href="/posts" class="invex-nav-child <?php echo invex_nav_active('posts.php', $currentPage); ?>">Post &amp; Notice Board</a>
+                    <a href="/user_manual" class="invex-nav-child <?php echo invex_nav_active('user_manual.php', $currentPage); ?>">User Manual</a>
+                    <a href="/contact" class="invex-nav-child <?php echo invex_nav_active('contact.php', $currentPage); ?>">Contact Support</a>
+                    <a href="/aboutus" class="invex-nav-child <?php echo invex_nav_active('aboutus.php', $currentPage); ?>">About Invex</a>
                 </div>
             </div>
 
@@ -847,9 +847,9 @@ body {
                     <span class="invex-caret"></span>
                 </button>
                 <div class="invex-nav-children">
-                    <a href="supplier_dashboard.php" class="invex-nav-child <?php echo invex_nav_active(['supplier_dashboard.php', 'testsupplier_dashboard.php'], $currentPage); ?>">Supplier Dashboard</a>
-                    <a href="dashboard.php" class="invex-nav-child <?php echo invex_nav_active(['dashboard.php', 'graph.php'], $currentPage); ?>">Live Stock Analytics</a>
-                    <a href="index.php" class="invex-nav-child <?php echo invex_nav_active(['index.php', 'indexphplama.php'], $currentPage); ?>">Home Overview</a>
+                    <a href="/supplier" class="invex-nav-child <?php echo invex_nav_active(['supplier_dashboard.php', 'testsupplier_dashboard.php'], $currentPage); ?>">Supplier Dashboard</a>
+                    <a href="/dashboard" class="invex-nav-child <?php echo invex_nav_active(['dashboard.php', 'graph.php'], $currentPage); ?>">Live Stock Analytics</a>
+                    <a href="/" class="invex-nav-child <?php echo invex_nav_active(['index.php', 'indexphplama.php'], $currentPage); ?>">Home Overview</a>
                 </div>
             </div>
 
@@ -860,17 +860,17 @@ body {
                     <span class="invex-caret"></span>
                 </button>
                 <div class="invex-nav-children">
-                    <a href="supplier_order.php" class="invex-nav-child <?php echo invex_nav_active('supplier_order.php', $currentPage); ?>">
+                    <a href="/supplier_order" class="invex-nav-child <?php echo invex_nav_active('supplier_order.php', $currentPage); ?>">
                         <span>Incoming Orders &amp; Tick</span>
                         <?php if ($navOrderCount > 0): ?>
                             <span class="invex-nav-badge"><?php echo $navOrderCount; ?></span>
                         <?php endif; ?>
                     </a>
-                    <a href="report_supplier.php" class="invex-nav-child <?php echo invex_nav_active('report_supplier.php', $currentPage); ?>">Supplier Report Generator</a>
+                    <a href="/report_supplier" class="invex-nav-child <?php echo invex_nav_active('report_supplier.php', $currentPage); ?>">Supplier Report Generator</a>
                     <div class="invex-nav-subbranch">
                         <span class="invex-nav-sublabel">Direct Exports</span>
-                        <a href="report_supplier.php?report_type=orders&amp;timeframe=all&amp;action=open_pdf" target="_blank" class="invex-nav-child">Open Orders PDF</a>
-                        <a href="report_supplier.php?report_type=orders&amp;timeframe=all&amp;action=csv" class="invex-nav-child">Export Orders CSV</a>
+                        <a href="/report_supplier?report_type=orders&amp;timeframe=all&amp;action=open_pdf" target="_blank" class="invex-nav-child">Open Orders PDF</a>
+                        <a href="/report_supplier?report_type=orders&amp;timeframe=all&amp;action=csv" class="invex-nav-child">Export Orders CSV</a>
                     </div>
                 </div>
             </div>
@@ -882,9 +882,9 @@ body {
                     <span class="invex-caret"></span>
                 </button>
                 <div class="invex-nav-children">
-                    <a href="supplier_inventory.php" class="invex-nav-child <?php echo invex_nav_active('supplier_inventory.php', $currentPage); ?>">My Inventory</a>
-                    <a href="supplier_stock_entry.php" class="invex-nav-child <?php echo invex_nav_active(['supplier_stock_entry.php', 'test.php'], $currentPage); ?>">Stock Entry</a>
-                    <a href="supplierPriceNotification.php" class="invex-nav-child <?php echo invex_nav_active('supplierPriceNotification.php', $currentPage); ?>">Update Pricing</a>
+                    <a href="/supplier_inventory" class="invex-nav-child <?php echo invex_nav_active('supplier_inventory.php', $currentPage); ?>">My Inventory</a>
+                    <a href="/supplier_stock_entry" class="invex-nav-child <?php echo invex_nav_active(['supplier_stock_entry.php', 'test.php'], $currentPage); ?>">Stock Entry</a>
+                    <a href="/supplierPriceNotification" class="invex-nav-child <?php echo invex_nav_active('supplierPriceNotification.php', $currentPage); ?>">Update Pricing</a>
                 </div>
             </div>
 
@@ -895,11 +895,11 @@ body {
                     <span class="invex-caret"></span>
                 </button>
                 <div class="invex-nav-children">
-                    <a href="posts.php" class="invex-nav-child <?php echo invex_nav_active('posts.php', $currentPage); ?>">Post &amp; Notice Board</a>
-                    <a href="editprof_supplier.php" class="invex-nav-child <?php echo invex_nav_active('editprof_supplier.php', $currentPage); ?>">Edit Supplier Profile</a>
-                    <a href="user_manual.php" class="invex-nav-child <?php echo invex_nav_active('user_manual.php', $currentPage); ?>">User Manual</a>
-                    <a href="contact.php" class="invex-nav-child <?php echo invex_nav_active('contact.php', $currentPage); ?>">Contact Support</a>
-                    <a href="aboutus.php" class="invex-nav-child <?php echo invex_nav_active('aboutus.php', $currentPage); ?>">About Invex</a>
+                    <a href="/posts" class="invex-nav-child <?php echo invex_nav_active('posts.php', $currentPage); ?>">Post &amp; Notice Board</a>
+                    <a href="/editprof_supplier" class="invex-nav-child <?php echo invex_nav_active('editprof_supplier.php', $currentPage); ?>">Edit Supplier Profile</a>
+                    <a href="/user_manual" class="invex-nav-child <?php echo invex_nav_active('user_manual.php', $currentPage); ?>">User Manual</a>
+                    <a href="/contact" class="invex-nav-child <?php echo invex_nav_active('contact.php', $currentPage); ?>">Contact Support</a>
+                    <a href="/aboutus" class="invex-nav-child <?php echo invex_nav_active('aboutus.php', $currentPage); ?>">About Invex</a>
                 </div>
             </div>
 
@@ -917,10 +917,10 @@ body {
                     <span class="invex-caret"></span>
                 </button>
                 <div class="invex-nav-children">
-                    <a href="index.php" class="invex-nav-child <?php echo invex_nav_active(['index.php', 'indexphplama.php'], $currentPage); ?>">Home Overview</a>
-                    <a href="dashboard.php" class="invex-nav-child <?php echo invex_nav_active(['dashboard.php', 'graph.php'], $currentPage); ?>">Live Stock Dashboard</a>
-                    <a href="login1.php" class="invex-nav-child <?php echo invex_nav_active('login1.php', $currentPage); ?>">Portal Sign In</a>
-                    <a href="forgot_password.php" class="invex-nav-child <?php echo invex_nav_active(['forgot_password.php', 'reset_password.php'], $currentPage); ?>">Forgot Password</a>
+                    <a href="/" class="invex-nav-child <?php echo invex_nav_active(['index.php', 'indexphplama.php'], $currentPage); ?>">Home Overview</a>
+                    <a href="/dashboard" class="invex-nav-child <?php echo invex_nav_active(['dashboard.php', 'graph.php'], $currentPage); ?>">Live Stock Dashboard</a>
+                    <a href="/login" class="invex-nav-child <?php echo invex_nav_active('login1.php', $currentPage); ?>">Portal Sign In</a>
+                    <a href="/forgot_password" class="invex-nav-child <?php echo invex_nav_active(['forgot_password.php', 'reset_password.php'], $currentPage); ?>">Forgot Password</a>
                 </div>
             </div>
 
@@ -931,8 +931,8 @@ body {
                     <span class="invex-caret"></span>
                 </button>
                 <div class="invex-nav-children">
-                    <a href="posts.php" class="invex-nav-child <?php echo invex_nav_active('posts.php', $currentPage); ?>">Post &amp; Notice Board</a>
-                    <a href="pos.php" class="invex-nav-child <?php echo invex_nav_active('pos.php', $currentPage); ?>">POS Terminal</a>
+                    <a href="/posts" class="invex-nav-child <?php echo invex_nav_active('posts.php', $currentPage); ?>">Post &amp; Notice Board</a>
+                    <a href="/pos" class="invex-nav-child <?php echo invex_nav_active('pos.php', $currentPage); ?>">POS Terminal</a>
                 </div>
             </div>
 
@@ -943,9 +943,9 @@ body {
                     <span class="invex-caret"></span>
                 </button>
                 <div class="invex-nav-children">
-                    <a href="user_manual.php" class="invex-nav-child <?php echo invex_nav_active('user_manual.php', $currentPage); ?>">User Manual</a>
-                    <a href="contact.php" class="invex-nav-child <?php echo invex_nav_active('contact.php', $currentPage); ?>">Contact Support</a>
-                    <a href="aboutus.php" class="invex-nav-child <?php echo invex_nav_active('aboutus.php', $currentPage); ?>">About Invex</a>
+                    <a href="/user_manual" class="invex-nav-child <?php echo invex_nav_active('user_manual.php', $currentPage); ?>">User Manual</a>
+                    <a href="/contact" class="invex-nav-child <?php echo invex_nav_active('contact.php', $currentPage); ?>">Contact Support</a>
+                    <a href="/aboutus" class="invex-nav-child <?php echo invex_nav_active('aboutus.php', $currentPage); ?>">About Invex</a>
                 </div>
             </div>
         <?php endif; ?>
@@ -960,9 +960,9 @@ body {
                     <span class="invex-user-role"><?php echo htmlspecialchars($currentRole); ?> Account</span>
                 </div>
             </div>
-            <a href="logout.php" class="invex-sidebar-btn logout">Sign Out</a>
+            <a href="/logout" class="invex-sidebar-btn logout">Sign Out</a>
         <?php else: ?>
-            <a href="login1.php" class="invex-sidebar-btn login">Sign In to Portal</a>
+            <a href="/login" class="invex-sidebar-btn login">Sign In to Portal</a>
         <?php endif; ?>
     </div>
 </aside>

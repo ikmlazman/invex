@@ -2,7 +2,7 @@
 session_start();
 
 if (!isset($_SESSION['role']) || $_SESSION['role'] != 'admin') {
-    header('Location: login1.php');
+    header('Location: /login');
     exit();
 }
 
@@ -62,7 +62,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     $admin_id = (int)$_GET['delete'];
     $stmt = $con->prepare("DELETE FROM admin WHERE admin_id = ?");
     if ($stmt && $stmt->bind_param("i", $admin_id) && $stmt->execute()) {
-        header('Location: add_admin.php');
+        header('Location: /add_admin');
         exit();
     } else {
         $error = "Error deleting record: " . invex_error($con);
@@ -115,7 +115,7 @@ $result = invex_query($con, $sql);
 <div class="container">
     <div class="page-toolbar">
         <h1>Manage Admins</h1>
-        <a href="admin_dashboard.php" class="btn btn-secondary">Back to Dashboard</a>
+        <a href="/admin" class="btn btn-secondary">Back to Dashboard</a>
     </div>
 
     <?php if ($success) echo "<div class='alert alert-success'>" . htmlspecialchars($success) . "</div>"; ?>
@@ -123,7 +123,7 @@ $result = invex_query($con, $sql);
 
     <div class="form-container">
         <h2><?php echo $admin_id ? 'Edit Admin' : 'Add New Admin'; ?></h2>
-        <form action="add_admin.php" method="POST">
+        <form action="/add_admin" method="POST">
             <input type="hidden" name="admin_id" value="<?php echo htmlspecialchars((string)$admin_id); ?>">
             <div class="form-grid">
                 <div>
@@ -164,8 +164,8 @@ $result = invex_query($con, $sql);
                             <td><?php echo htmlspecialchars($row['username']); ?></td>
                             <td><?php echo htmlspecialchars($row['email']); ?></td>
                             <td>
-                                <a href="add_admin.php?edit=<?php echo $row['admin_id']; ?>" class="btn btn-primary">Edit</a>
-                                <a href="add_admin.php?delete=<?php echo $row['admin_id']; ?>" class="btn btn-danger" onclick="return confirm('Are you sure you want to delete this admin?');">Delete</a>
+                                <a href="/add_admin?edit=<?php echo $row['admin_id']; ?>" class="btn btn-primary">Edit</a>
+                                <a href="/add_admin?delete=<?php echo $row['admin_id']; ?>" class="btn btn-danger" onclick="return confirm('Are you sure you want to delete this admin?');">Delete</a>
                             </td>
                         </tr>
                     <?php endwhile; ?>

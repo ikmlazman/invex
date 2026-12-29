@@ -123,7 +123,7 @@ if ($productsRes) {
         <div class="pos-grid">
             <div class="invex-card" style="margin-bottom: 0;">
                 <h2 style="font-size: 1.2rem; margin-bottom: 16px;">New Sale Transaction</h2>
-                <form method="POST" action="pos.php">
+                <form method="POST" action="/pos">
                     <div style="margin-bottom: 15px;">
                         <label>Select Product</label>
                         <select name="product_id" id="posProductSelect" onchange="updatePosTotal()" required>

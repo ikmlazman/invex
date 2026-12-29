@@ -51,7 +51,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                         $dir = rtrim(dirname($_SERVER['SCRIPT_NAME'] ?? ''), '/\\');
                         $baseUrl = $scheme . '://' . $_SERVER['HTTP_HOST'] . $dir;
                     }
-                    $resetUrl = ($baseUrl !== '' ? $baseUrl . '/' : '') . 'reset_password.php?token=' . urlencode($rawToken) . '&role=' . urlencode($role);
+                    $resetUrl = ($baseUrl !== '' ? $baseUrl . '/' : '') . 'reset_password?token=' . urlencode($rawToken) . '&role=' . urlencode($role);
 
                     $emailSent = false;
                     $smtpUser = invex_config('INVEX_SMTP_USER', '');
@@ -162,7 +162,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 </div>
             <?php endif; ?>
 
-            <form action="forgot_password.php" method="POST" style="max-width:100%; margin:0; padding:0; border:none; box-shadow:none; background:transparent;">
+            <form action="/forgot_password" method="POST" style="max-width:100%; margin:0; padding:0; border:none; box-shadow:none; background:transparent;">
                 <div class="form-group">
                     <label for="fp_username">Username or Email Address</label>
                     <input type="text" id="fp_username" name="username" placeholder="Enter username or email" value="<?php echo htmlspecialchars($_POST['username'] ?? ''); ?>" required>
@@ -184,7 +184,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             </form>
 
             <div style="text-align: center; margin-top: 16px;">
-                <a href="login1.php" class="btn btn-secondary" style="width: 100%;">Back to Login</a>
+                <a href="/login" class="btn btn-secondary" style="width: 100%;">Back to Login</a>
             </div>
         </div>
     </div>

@@ -31,7 +31,7 @@ if (isset($_POST['submit'])) {
         }
 
         if ($ok) {
-            header('Location: display_user.php');
+            header('Location: /display_user');
             exit();
         } else {
             die("Error updating user.");
@@ -89,7 +89,7 @@ if (isset($_POST['submit'])) {
                 </div>
                 <div style="display: flex; gap: 10px; margin-top: 20px;">
                     <button type="submit" class="btn btn-primary" name="submit" style="flex: 1;">Update</button>
-                    <a href="display_user.php" class="btn btn-secondary">Cancel</a>
+                    <a href="/display_user" class="btn btn-secondary">Cancel</a>
                 </div>
             </form>
         </div>

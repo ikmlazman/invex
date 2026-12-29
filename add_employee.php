@@ -2,7 +2,7 @@
 session_start();
 
 if (!isset($_SESSION['role']) || $_SESSION['role'] != 'admin') {
-    header('Location: login1.php');
+    header('Location: /login');
     exit();
 }
 
@@ -74,7 +74,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     $employee_id = (int)$_GET['delete'];
     $stmt = $con->prepare("DELETE FROM employee WHERE employee_id = ?");
     if ($stmt && $stmt->bind_param("i", $employee_id) && $stmt->execute()) {
-        header('Location: add_employee.php');
+        header('Location: /add_employee');
         exit();
     } else {
         $error = "Error deleting record: " . invex_error($con);
@@ -131,7 +131,7 @@ $result = invex_query($con, $sql);
 <div class="container">
     <div class="page-toolbar">
         <h1>Manage Employees</h1>
-        <a href="admin_dashboard.php" class="btn btn-secondary">Back to Dashboard</a>
+        <a href="/admin" class="btn btn-secondary">Back to Dashboard</a>
     </div>
 
     <?php if ($success) echo "<div class='alert alert-success'>" . htmlspecialchars($success) . "</div>"; ?>
@@ -139,7 +139,7 @@ $result = invex_query($con, $sql);
 
     <div class="form-container">
         <h2><?php echo $employee_id ? 'Edit Employee' : 'Add New Employee'; ?></h2>
-        <form action="add_employee.php" method="POST">
+        <form action="/add_employee" method="POST">
             <input type="hidden" name="employee_id" value="<?php echo htmlspecialchars((string)$employee_id); ?>">
             <div class="form-grid">
                 <div>
@@ -204,8 +204,8 @@ $result = invex_query($con, $sql);
                             <td><?php echo htmlspecialchars($row['position']); ?></td>
                             <td><?php echo htmlspecialchars($row['date_of_hire']); ?></td>
                             <td>
-                                <a href="add_employee.php?edit=<?php echo $row['employee_id']; ?>" class="btn btn-primary">Edit</a>
-                                <a href="add_employee.php?delete=<?php echo $row['employee_id']; ?>" class="btn btn-danger" onclick="return confirm('Are you sure you want to delete this employee?');">Delete</a>
+                                <a href="/add_employee?edit=<?php echo $row['employee_id']; ?>" class="btn btn-primary">Edit</a>
+                                <a href="/add_employee?delete=<?php echo $row['employee_id']; ?>" class="btn btn-danger" onclick="return confirm('Are you sure you want to delete this employee?');">Delete</a>
                             </td>
                         </tr>
                     <?php endwhile; ?>

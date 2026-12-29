@@ -27,13 +27,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['product_id'])) {
     $stmt->execute();
 
     if ($stmt->affected_rows > 0) {
-        header("Location: manage_orders.php");
+        header("Location: /manage_orders");
         exit();
     } else {
         echo "Failed to create order.";
     }
 } else {
-    header("Location: manage_orders.php");
+    header("Location: /manage_orders");
     exit();
 }
 ?>

@@ -3,7 +3,7 @@ session_start();
 require_once 'connect.php';
 
 if (!isset($_SESSION['role']) || $_SESSION['role'] != 'supplier') {
-    header('Location: login1.php');
+    header('Location: /login');
     exit();
 }
 
@@ -46,7 +46,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['update'])) {
 
         if ($ok) {
             $_SESSION['username'] = $username;
-            header('Location: supplier_dashboard.php');
+            header('Location: /supplier');
             exit();
         } else {
             $error = "Error updating profile: " . invex_error($con);
@@ -90,7 +90,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['update'])) {
     <div class="profile-card">
         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
             <h1 style="margin: 0; font-size: 1.65rem;">Edit Supplier Profile</h1>
-            <a href="supplier_dashboard.php" class="btn btn-secondary">Back to Dashboard</a>
+            <a href="/supplier" class="btn btn-secondary">Back to Dashboard</a>
         </div>
 
         <?php if ($success): ?>
@@ -100,7 +100,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['update'])) {
             <div class="alert alert-danger"><?php echo $error; ?></div>
         <?php endif; ?>
 
-        <form action="editprof_supplier.php" method="POST">
+        <form action="/editprof_supplier" method="POST">
             <div class="form-group">
                 <label for="supplier_name">Supplier Name:</label>
                 <input type="text" id="supplier_name" name="supplier_name" value="<?php echo htmlspecialchars($supplier_name); ?>" required>

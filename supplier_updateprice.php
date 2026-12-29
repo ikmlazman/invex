@@ -10,7 +10,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['product_id'], $_POST['
     $newPrice = (float)$_POST['price_per_unit'];
 
     if ($productId <= 0 || $newPrice < 0) {
-        echo "<script>alert('Invalid product or price.'); window.location.href='supplier_dashboard.php';</script>";
+        echo "<script>alert('Invalid product or price.'); window.location.href='/supplier';</script>";
         exit();
     }
 
@@ -33,15 +33,15 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['product_id'], $_POST['
             $message = "The price of '$productName' (ID: $productId) has been $change to RM " . number_format($newPrice, 2) . ".";
             invex_send_telegram_channel('price', $message);
 
-            echo "<script>alert('Price updated successfully.'); window.location.href='supplier_dashboard.php';</script>";
+            echo "<script>alert('Price updated successfully.'); window.location.href='/supplier';</script>";
         } else {
-            echo "<script>alert('No price change detected.'); window.location.href='supplier_dashboard.php';</script>";
+            echo "<script>alert('No price change detected.'); window.location.href='/supplier';</script>";
         }
     } else {
-        echo "<script>alert('Product not found or not assigned to your supplier account.'); window.location.href='supplier_dashboard.php';</script>";
+        echo "<script>alert('Product not found or not assigned to your supplier account.'); window.location.href='/supplier';</script>";
     }
 } else {
-    header('Location: supplier_dashboard.php');
+    header('Location: /supplier');
     exit();
 }
 ?>

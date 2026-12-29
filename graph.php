@@ -45,7 +45,7 @@ require_once 'connect.php';
         let myChart;
 
         function fetchData() {
-            fetch('fetch_data.php')
+            fetch('/fetch_data')
                 .then(response => response.json())
                 .then(data => {
                     const productNames = data.map(item => item.product_name);

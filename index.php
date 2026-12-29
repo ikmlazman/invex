@@ -184,10 +184,10 @@ if ($res) {
             <h1>Welcome to <span>Invex</span></h1>
             <p>Your user-friendly inventory management workspace with real-time stock tracking, supplier coordination, post announcements, POS checkout, and instant Telegram notifications.</p>
             <div class="hero-actions">
-                <a href="dashboard.php" class="btn btn-primary" style="padding: 11px 24px;">Open Live Dashboard</a>
-                <a href="posts.php" class="btn btn-secondary" style="padding: 11px 22px;">Post &amp; Notice Board</a>
+                <a href="/dashboard" class="btn btn-primary" style="padding: 11px 24px;">Open Live Dashboard</a>
+                <a href="/posts" class="btn btn-secondary" style="padding: 11px 22px;">Post &amp; Notice Board</a>
                 <button id="startButton" class="btn btn-secondary" style="padding: 11px 22px;">Quick Stock Graph</button>
-                <a href="login1.php" class="btn btn-secondary" style="padding: 11px 22px;">Sign In to Portal</a>
+                <a href="/login" class="btn btn-secondary" style="padding: 11px 22px;">Sign In to Portal</a>
             </div>
 
             <div class="feature-strip">
@@ -268,7 +268,7 @@ if ($res) {
         });
 
         function fetchData() {
-            fetch('fetch_data.php')
+            fetch('/fetch_data')
                 .then(response => response.json())
                 .then(data => {
                     if (Array.isArray(data) && data.length > 0) {
