@@ -1,6 +1,40 @@
 # Disable directory browsing
 Options -Indexes
 
+# Clean extensionless URLs (e.g. /login, /dashboard, /posts instead of .php)
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Block internal rewrites to non-public helper files
+    RewriteRule ^(config|config\.local|config\.example|connect|navbar)/?$ - [F,L]
+
+    # Redirect direct browser GET requests for .php URLs to clean URLs (keep POST intact)
+    RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$
+    RewriteCond %{THE_REQUEST} \s/+index\.php([\s?]|$) [NC]
+    RewriteRule ^index\.php$ / [R=301,L,QSA]
+
+    RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$
+    RewriteCond %{THE_REQUEST} \s/+login1\.php([\s?]|$) [NC]
+    RewriteRule ^login1\.php$ /login [R=301,L,QSA]
+
+    RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$
+    RewriteCond %{THE_REQUEST} \s/+([A-Za-z0-9_-]+)\.php([\s?]|$) [NC]
+    RewriteCond %{REQUEST_URI} !^/(config|config\.local|config\.example|connect|navbar)\.php$ [NC]
+    RewriteRule ^([A-Za-z0-9_-]+)\.php$ /$1 [R=301,L,QSA]
+
+    # Friendly short aliases
+    RewriteRule ^login/?$ login1.php [L,QSA]
+    RewriteRule ^admin/?$ admin_dashboard.php [L,QSA]
+    RewriteRule ^employee/?$ employee_dashboard.php [L,QSA]
+    RewriteRule ^supplier/?$ supplier_dashboard.php [L,QSA]
+
+    # Internally map extensionless URLs to matching .php files
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME}.php -f
+    RewriteRule ^([A-Za-z0-9_-]+)/?$ $1.php [L,QSA]
+</IfModule>
+
 # Block direct HTTP access to config, deployment files, database dumps, SQLite files, and dotfiles
 <FilesMatch "(^\.|^(config(\.local|\.example)?\.php|Dockerfile|render\.yaml|docker-entrypoint\.sh)$|\.(sql|sqlite|sqlite3|db|log|bak|env)$)">
     <IfModule mod_authz_core.c>

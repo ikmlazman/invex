@@ -3,7 +3,7 @@ services:
     name: invex-inventory
     runtime: docker
     plan: free
-    healthCheckPath: /index.php
+    healthCheckPath: /
     envVars:
       # Optional: External MySQL database (if left blank, app falls back to local SQLite)
       - key: INVEX_DB_HOST
