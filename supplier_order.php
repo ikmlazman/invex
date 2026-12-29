@@ -76,7 +76,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['bulk_supplier_action'
     $selectedIds = $_POST['order_ids'] ?? [];
     $bulkStatus = trim($_POST['bulk_status'] ?? 'Completed');
     $bulkComment = trim($_POST['bulk_comment'] ?? '');
-    $redirectTarget = !empty($_POST['redirect_to']) ? $_POST['redirect_to'] : 'supplier_order.php';
+    $redirectTarget = !empty($_POST['redirect_to']) ? $_POST['redirect_to'] : '/supplier_order';
 
     if (!is_array($selectedIds) || count($selectedIds) === 0) {
         $_SESSION['flash_error'] = "Bulk Order Action Error: Please tick at least one order checkbox.";
@@ -89,7 +89,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['bulk_supplier_action'
             }
         }
         if ($updatedCount > 0) {
-            invex_send_telegram("Supplier Bulk Order Update: $updatedCount order(s) marked as '$bulkStatus' by $currentUsername.");
+            invex_send_telegram_channel('order', "[Supplier Bulk Update] $updatedCount order(s) marked as '$bulkStatus' by $currentUsername.");
+            invex_send_telegram_channel('supplier', "[Supplier Fulfillment] $updatedCount order(s) updated to '$bulkStatus' by $currentUsername.");
+            if (strcasecmp($bulkStatus, 'Completed') === 0) {
+                invex_send_telegram_channel('cafe', "[Cafe Restock] Supplier $currentUsername completed $updatedCount order(s) — inventory updated.");
+            }
             $_SESSION['flash_success'] = "Bulk Order Update Complete: $updatedCount order(s) marked as '$bulkStatus'.";
         } else {
             $_SESSION['flash_error'] = "No orders could be updated.";
@@ -104,10 +108,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && (isset($_POST['tick_done']) || isse
     $orderId = (int)($_POST['order_id'] ?? 0);
     $newStatus = isset($_POST['tick_done']) ? 'Completed' : trim($_POST['status'] ?? 'Pending');
     $quickRemark = trim($_POST['supplier_comment'] ?? '');
-    $redirectTarget = !empty($_POST['redirect_to']) ? $_POST['redirect_to'] : 'supplier_order.php';
+    $redirectTarget = !empty($_POST['redirect_to']) ? $_POST['redirect_to'] : '/supplier_order';
 
     if (invex_supplier_update_order($con, $orderId, $newStatus, $quickRemark, $currentUsername, $user_role, $supplier_id)) {
-        invex_send_telegram("Order #$orderId status updated to '$newStatus' by $currentUsername.");
+        invex_send_telegram_channel('order', "[Order Status] Order #$orderId updated to '$newStatus' by supplier $currentUsername.");
+        invex_send_telegram_channel('supplier', "[Supplier Fulfillment] Order #$orderId marked '$newStatus' by $currentUsername.");
+        if (strcasecmp($newStatus, 'Completed') === 0) {
+            invex_send_telegram_channel('cafe', "[Cafe Restock] Supplier $currentUsername completed Order #$orderId — inventory updated.");
+        }
         $_SESSION['flash_success'] = (strcasecmp($newStatus, 'Completed') === 0)
             ? "Order #$orderId has been ticked as Done (Completed)!"
             : "Order #$orderId status updated to '$newStatus'.";
@@ -122,7 +130,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && (isset($_POST['tick_done']) || isse
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['add_order_comment'])) {
     $orderId = (int)($_POST['order_id'] ?? 0);
     $commentText = trim($_POST['comment_text'] ?? '');
-    $redirectTarget = !empty($_POST['redirect_to']) ? $_POST['redirect_to'] : 'supplier_order.php';
+    $redirectTarget = !empty($_POST['redirect_to']) ? $_POST['redirect_to'] : '/supplier_order';
 
     if ($orderId <= 0 || $commentText === '') {
         $errorMsg = "Comment Error: Please enter a comment message before submitting.";
@@ -135,6 +143,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['add_order_comment']))
                    VALUES ($orderId, '$safeUser', '$safeRole', '$safeText', NOW())";
         if (invex_query($con, $insSql)) {
             invex_query($con, "UPDATE `orders` SET `supplier_comment` = '$safeText', `updated_at` = NOW() WHERE `order_id` = $orderId");
+            invex_send_telegram_channel('order', "[Supplier Comment] Order #$orderId ($currentUsername): $commentText");
             $_SESSION['flash_success'] = "Comment posted on Order #$orderId.";
             header("Location: $redirectTarget");
             exit();

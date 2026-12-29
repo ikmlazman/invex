@@ -23,10 +23,7 @@ if (isset($_SESSION['flash_error'])) {
     unset($_SESSION['flash_error']);
 }
 
-$telegram_tokens = [
-    'supplier' => ['token' => invex_config('INVEX_TG_SUPPLIER_TOKEN', ''), 'chat_id' => invex_config('INVEX_TG_CHAT_ID', '')],
-    'admin'    => ['token' => invex_config('INVEX_TG_ADMIN_TOKEN', ''), 'chat_id' => invex_config('INVEX_TG_CHAT_ID', '')],
-];
+// Telegram alerts are routed via invex_send_telegram_channel('order' | 'supplier' | 'cafe', ...)
 
 // Helper function to update a single order's status / tick as done
 function invex_process_order_status_change($con, $orderId, $newStatus, $commentText, $actorName, $actorRole) {
@@ -84,13 +81,14 @@ function invex_process_order_status_change($con, $orderId, $newStatus, $commentT
 
 // 1. Handle Single or Bulk Tick Done / Status Update on Existing Orders
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && (isset($_POST['tick_single_done']) || isset($_POST['bulk_order_action']) || isset($_POST['update_single_status']))) {
-    $redirectTarget = !empty($_POST['redirect_to']) ? $_POST['redirect_to'] : 'manage_orders.php';
+    $redirectTarget = !empty($_POST['redirect_to']) ? $_POST['redirect_to'] : '/manage_orders';
 
     if (isset($_POST['tick_single_done'])) {
         $oid = (int)$_POST['tick_single_done'];
         $note = trim($_POST['quick_comment'] ?? '');
         if (invex_process_order_status_change($con, $oid, 'Completed', $note, $currentUsername, $currentRole)) {
-            invex_send_telegram("Order #$oid has been ticked as Done (Completed) by $currentUsername ($currentRole).");
+            invex_send_telegram_channel('order', "[Order Done] Order #$oid has been marked Completed by $currentUsername ($currentRole).");
+            invex_send_telegram_channel('cafe', "[Cafe Restock] Order #$oid completed by $currentUsername — inventory has been updated.");
             $_SESSION['flash_success'] = "Order #$oid has been ticked as Done (Completed) and inventory has been updated.";
         } else {
             $_SESSION['flash_error'] = "Failed to tick Order #$oid as Done.";
@@ -104,6 +102,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && (isset($_POST['tick_single_done']) 
         $st = trim($_POST['status'] ?? 'Pending');
         $note = trim($_POST['quick_comment'] ?? '');
         if (invex_process_order_status_change($con, $oid, $st, $note, $currentUsername, $currentRole)) {
+            invex_send_telegram_channel('order', "[Order Status] Order #$oid updated to '$st' by $currentUsername ($currentRole).");
+            if (strcasecmp($st, 'Completed') === 0) {
+                invex_send_telegram_channel('cafe', "[Cafe Restock] Order #$oid completed — inventory updated.");
+            }
             $_SESSION['flash_success'] = "Order #$oid status updated to '$st'.";
         } else {
             $_SESSION['flash_error'] = "Failed to update status for Order #$oid.";
@@ -128,7 +130,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && (isset($_POST['tick_single_done']) 
                 }
             }
             if ($updatedCount > 0) {
-                invex_send_telegram("Bulk Order Update: $updatedCount orders marked as '$bulkStatus' by $currentUsername ($currentRole).");
+                invex_send_telegram_channel('order', "[Bulk Order Update] $updatedCount order(s) marked as '$bulkStatus' by $currentUsername ($currentRole).");
+                if (strcasecmp($bulkStatus, 'Completed') === 0) {
+                    invex_send_telegram_channel('cafe', "[Cafe Restock] $updatedCount order(s) marked Completed — inventory updated.");
+                }
                 $_SESSION['flash_success'] = "Bulk Order Update Complete: $updatedCount order(s) marked as '$bulkStatus'.";
             } else {
                 $_SESSION['flash_error'] = "No orders were updated.";
@@ -143,7 +148,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && (isset($_POST['tick_single_done']) 
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['add_order_comment'])) {
     $commentOrderId = (int)($_POST['order_id'] ?? 0);
     $commentText = trim($_POST['comment_text'] ?? '');
-    $redirectTarget = !empty($_POST['redirect_to']) ? $_POST['redirect_to'] : 'manage_orders.php';
+    $redirectTarget = !empty($_POST['redirect_to']) ? $_POST['redirect_to'] : '/manage_orders';
 
     if ($commentOrderId <= 0 || $commentText === '') {
         $errorMsg = "Comment Error: Please enter a valid message before submitting.";
@@ -160,6 +165,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['add_order_comment']))
             } else {
                 invex_query($con, "UPDATE `orders` SET `order_comment` = '$safeText', `updated_at` = NOW() WHERE `order_id` = $commentOrderId");
             }
+            invex_send_telegram_channel('order', "[Order Comment] Order #$commentOrderId ($currentUsername): $commentText");
             $_SESSION['flash_success'] = "Comment added to Order #$commentOrderId.";
             header("Location: $redirectTarget");
             exit();
@@ -221,7 +227,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['make_order'])) {
                         invex_query($con, "INSERT INTO `order_comments` (`order_id`, `author_name`, `author_role`, `comment_text`, `created_at`)
                                            VALUES ($newOrderId, '$safeUser', '$safeRole', '$safeComment', NOW())");
                     }
-                    invex_send_telegram("New Order [$finalTracking]: '$product_name' (Qty: $quantity_ordered) - Supplier: $supplier_name - Total: RM " . number_format($total_price, 2), $telegram_tokens['supplier']['token'], $telegram_tokens['supplier']['chat_id']);
+                    $orderMsg = "[New Order $finalTracking] '$product_name' (Qty: $quantity_ordered) | Supplier: $supplier_name | Total: RM " . number_format($total_price, 2) . " | By: $currentUsername";
+                    invex_send_telegram_channel('order', $orderMsg);
+                    invex_send_telegram_channel('supplier', "[Incoming Supplier Order $finalTracking] '$product_name' (Qty: $quantity_ordered) for $supplier_name | Total: RM " . number_format($total_price, 2));
                     $_SESSION['flash_success'] = "Order placed! Tracking Code: $finalTracking ($quantity_ordered x $product_name).";
                     header("Location: /manage_orders");
                     exit();
@@ -285,7 +293,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['make_bulk_order'])) {
 
         if (count($createdOrders) > 0) {
             $summaryStr = implode(', ', $createdOrders);
-            invex_send_telegram("New Bulk Order Placed by $currentUsername: $summaryStr", $telegram_tokens['supplier']['token'], $telegram_tokens['supplier']['chat_id']);
+            invex_send_telegram_channel('order', "[New Bulk Order] Placed by $currentUsername: $summaryStr");
+            invex_send_telegram_channel('supplier', "[Incoming Bulk Supplier Order] Placed by $currentUsername: $summaryStr");
             $_SESSION['flash_success'] = "Bulk Order Created (" . count($createdOrders) . " items): " . $summaryStr;
             header("Location: /manage_orders");
             exit();

@@ -24,14 +24,21 @@ services:
         sync: false
       - key: INVEX_DEFAULT_SUPPLIER_PASS
         sync: false
-      # Optional: Telegram notifications
-      - key: INVEX_TG_ADMIN_TOKEN
+      # Optional: 3 Dedicated Telegram Bots (Cafe, Supplier, Order)
+      - key: INVEX_TG_CAFE_TOKEN
         sync: false
       - key: INVEX_TG_SUPPLIER_TOKEN
         sync: false
-      - key: INVEX_TG_PRICE_TOKEN
+      - key: INVEX_TG_ORDER_TOKEN
         sync: false
+      # Shared default Telegram Chat ID (or set per-bot chat IDs for separate groups)
       - key: INVEX_TG_CHAT_ID
+        sync: false
+      - key: INVEX_TG_CAFE_CHAT_ID
+        sync: false
+      - key: INVEX_TG_SUPPLIER_CHAT_ID
+        sync: false
+      - key: INVEX_TG_ORDER_CHAT_ID
         sync: false
       # Optional: SMTP email for password reset links
       - key: INVEX_SMTP_HOST

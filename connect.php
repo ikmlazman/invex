@@ -274,7 +274,7 @@ if (!function_exists('invex_db_init')) {
 
     function invex_send_telegram($message, $token = null, $chatId = null) {
         if ($token === null || $token === '') {
-            $token = invex_config('INVEX_TG_ADMIN_TOKEN', '');
+            $token = invex_config('INVEX_TG_CAFE_TOKEN', invex_config('INVEX_TG_ADMIN_TOKEN', ''));
         }
         if ($chatId === null || $chatId === '') {
             $chatId = invex_config('INVEX_TG_CHAT_ID', '');
@@ -294,14 +294,30 @@ if (!function_exists('invex_db_init')) {
     }
 
     function invex_send_telegram_channel($channel, $message) {
-        $map = [
-            'admin'    => 'INVEX_TG_ADMIN_TOKEN',
-            'supplier' => 'INVEX_TG_SUPPLIER_TOKEN',
-            'price'    => 'INVEX_TG_PRICE_TOKEN',
-        ];
-        $envKey = $map[$channel] ?? 'INVEX_TG_ADMIN_TOKEN';
-        $token = invex_config($envKey, invex_config('INVEX_TG_ADMIN_TOKEN', ''));
-        $chatId = invex_config('INVEX_TG_CHAT_ID', '');
+        $cafeFallback = invex_config('INVEX_TG_CAFE_TOKEN', invex_config('INVEX_TG_ADMIN_TOKEN', ''));
+        $defaultChat = invex_config('INVEX_TG_CHAT_ID', '');
+
+        switch ($channel) {
+            case 'cafe':
+            case 'admin':
+                $token = $cafeFallback;
+                $chatId = invex_config('INVEX_TG_CAFE_CHAT_ID', $defaultChat);
+                break;
+            case 'supplier':
+            case 'price':
+                $token = invex_config('INVEX_TG_SUPPLIER_TOKEN', invex_config('INVEX_TG_PRICE_TOKEN', $cafeFallback));
+                $chatId = invex_config('INVEX_TG_SUPPLIER_CHAT_ID', $defaultChat);
+                break;
+            case 'order':
+                $token = invex_config('INVEX_TG_ORDER_TOKEN', invex_config('INVEX_TG_SUPPLIER_TOKEN', $cafeFallback));
+                $chatId = invex_config('INVEX_TG_ORDER_CHAT_ID', $defaultChat);
+                break;
+            default:
+                $token = $cafeFallback;
+                $chatId = $defaultChat;
+                break;
+        }
+
         return invex_send_telegram($message, $token, $chatId);
     }
 

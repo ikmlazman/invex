@@ -31,7 +31,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['product_id'], $_POST['
 
             $change = ($newPrice > $currentPrice) ? 'increased' : 'decreased';
             $message = "The price of '$productName' (ID: $productId) has been $change to RM " . number_format($newPrice, 2) . ".";
-            invex_send_telegram_channel('price', $message);
+            invex_send_telegram_channel('supplier', $message);
 
             echo "<script>
                 alert('Price updated successfully.');

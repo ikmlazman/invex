@@ -7,7 +7,7 @@ $successMsg = '';
 $errorMsg = '';
 
 function sendPosTelegramAlert($message) {
-    invex_send_telegram_channel('admin', $message);
+    invex_send_telegram_channel('cafe', $message);
 }
 
 // Handle POS Checkout Sale submission
@@ -39,8 +39,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['process_sale'])) {
             invex_query($con, "INSERT INTO `posts` (`title`, `category`, `content`, `author_name`, `author_role`, `created_at`)
                                VALUES ('$postTitle', 'Announcement', '$postContent', '" . invex_escape($con, $actor) . "', '" . invex_escape($con, $actorRole) . "', NOW())");
 
+            sendPosTelegramAlert("[Cafe POS Sale] $qtySold x {$prod['product_name']} | Total: RM " . number_format($totalSale, 2) . " | Cashier: $actor | Remaining Stock: $newStock");
             if ($newStock <= 5) {
-                sendPosTelegramAlert("Low Stock Alert after POS Sale: {$prod['product_name']} now has $newStock units remaining.");
+                sendPosTelegramAlert("[Cafe Low Stock Alert] {$prod['product_name']} now has only $newStock unit(s) remaining!");
             }
 
             $successMsg = "Sale completed: $qtySold x {$prod['product_name']} (Total: RM " . number_format($totalSale, 2) . "). Remaining stock: $newStock.";

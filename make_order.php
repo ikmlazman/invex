@@ -27,6 +27,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['product_id'])) {
     $stmt->execute();
 
     if ($stmt->affected_rows > 0) {
+        $actor = $_SESSION['username'] ?? 'Staff';
+        $msg = "[New Order] Product #$product_id (Qty: $order_quantity, Total: RM " . number_format($total_price, 2) . ") placed by $actor.";
+        invex_send_telegram_channel('order', $msg);
+        invex_send_telegram_channel('supplier', "[Incoming Supplier Order] Product #$product_id (Qty: $order_quantity) for Supplier #$supplier_id.");
         header("Location: /manage_orders");
         exit();
     } else {

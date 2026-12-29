@@ -69,7 +69,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['product_id'], $_POST['
                 if ($updateStmt->execute()) {
                     $change = $newPrice > $currentPrice ? 'increased' : 'decreased';
                     $message = "Supplier '$supplierName' has updated the price of '$productName' (ID: $productId). The price has been $change to RM " . number_format($newPrice, 2) . ".";
-                    invex_send_telegram_channel('price', $message);
+                    invex_send_telegram_channel('supplier', $message);
 
                     $_SESSION['flash_success'] = "Price for '$productName' updated to RM " . number_format($newPrice, 2) . ".";
                     header("Location: /supplier");

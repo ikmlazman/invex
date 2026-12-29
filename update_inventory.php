@@ -4,7 +4,7 @@ require_once 'connect.php';
 invex_require_auth(['admin', 'employee']);
 
 function sendTelegramNotification($message) {
-    invex_send_telegram_channel('admin', $message);
+    invex_send_telegram_channel('cafe', $message);
 }
 
 function checkStockAndNotify($product_name, $quantity_in_stock, $supplier_name) {

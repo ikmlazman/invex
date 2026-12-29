@@ -18,7 +18,7 @@ function sendTelegramNotification($action, $product_name, $quantity, $current_st
         $message = "Invalid action performed for product: $product_name.";
     }
 
-    invex_send_telegram_channel('admin', $message);
+    invex_send_telegram_channel('cafe', $message);
 }
 
 // Handle form submission for adding or deducting stock

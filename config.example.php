@@ -13,11 +13,16 @@ return [
     // Optional SQLite fallback file path (defaults outside webroot in system temp dir)
     'INVEX_SQLITE_PATH' => '',
 
-    // Telegram Bot Notifications (leave empty to disable)
-    'INVEX_TG_ADMIN_TOKEN'    => '',
-    'INVEX_TG_SUPPLIER_TOKEN' => '',
-    'INVEX_TG_PRICE_TOKEN'    => '',
-    'INVEX_TG_CHAT_ID'        => '',
+    // Telegram Bot Notifications (3 dedicated bots; leave empty to disable)
+    'INVEX_TG_CAFE_TOKEN'     => '', // Bot 1: Cafe POS, inventory, products, posts, security alerts
+    'INVEX_TG_SUPPLIER_TOKEN' => '', // Bot 2: Supplier price updates, supplier stock, incoming supplier orders
+    'INVEX_TG_ORDER_TOKEN'    => '', // Bot 3: Order creation, edits, status updates, comments, deletions
+
+    // Shared default Telegram Chat ID (or override per bot below for separate groups)
+    'INVEX_TG_CHAT_ID'          => '',
+    'INVEX_TG_CAFE_CHAT_ID'     => '',
+    'INVEX_TG_SUPPLIER_CHAT_ID' => '',
+    'INVEX_TG_ORDER_CHAT_ID'    => '',
 
     // SMTP Email for Password Reset Links
     'INVEX_SMTP_HOST' => 'smtp.gmail.com',

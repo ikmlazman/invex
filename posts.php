@@ -45,7 +45,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['create_post'])) {
         if (invex_query($con, $insertSql)) {
             if ($notifyTelegram) {
                 $message = "[Invex Post - $category]\nTitle: $title\nBy: $author (" . ucfirst($roleToSave) . ")\n\n$content";
-                invex_send_telegram_channel('admin', $message);
+                invex_send_telegram_channel('cafe', $message);
             }
             $_SESSION['flash_success'] = "Post published successfully.";
             header("Location: /posts");

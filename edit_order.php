@@ -11,7 +11,7 @@ $is_admin = $_SESSION['role'] == 'admin';
 $supplier_id = isset($_GET['supplier_id']) ? intval($_GET['supplier_id']) : 1;
 
 function sendTelegramNotification($message) {
-    invex_send_telegram_channel('supplier', $message);
+    invex_send_telegram_channel('order', $message);
 }
 
 $order_id = isset($_GET['id']) ? intval($_GET['id']) : 0;

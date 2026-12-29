@@ -19,6 +19,8 @@ if (isset($_GET['deleteproduct_id'])) {
     // Now delete the product from the product table
     $stmt = $con->prepare("DELETE FROM product WHERE product_id = ?");
     if ($stmt && $stmt->bind_param("i", $product_id) && $stmt->execute()) {
+        $actor = $_SESSION['username'] ?? 'Staff';
+        invex_send_telegram_channel('cafe', "[Cafe Product Deleted] Product ID #$product_id deleted by $actor.");
         header('Location: /displayproduct');
         exit();
     } else {

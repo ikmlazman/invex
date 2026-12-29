@@ -55,7 +55,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action']) && isset($_
             break;
         }
 
-        invex_send_telegram_channel('admin', "Stock for product '$product_name' has been updated. New stock: $new_stock.");
+        invex_send_telegram_channel('cafe', "Stock for product '$product_name' has been updated. New stock: $new_stock.");
     }
 
     if (!$error) {

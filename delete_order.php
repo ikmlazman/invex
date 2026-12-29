@@ -26,7 +26,8 @@ if (isset($_GET['id'])) {
         $delete_stmt->execute();
 
         if ($delete_stmt->affected_rows > 0) {
-            $message = "Order ID $order_id has been successfully deleted for Product ID $product_id.";
+            $message = "[Order Deleted] Order ID $order_id has been deleted for Product ID $product_id.";
+            invex_send_telegram_channel('order', $message);
             invex_send_telegram_channel('supplier', $message);
             header("Location: /manage_orders");
             exit();

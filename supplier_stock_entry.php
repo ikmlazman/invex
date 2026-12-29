@@ -25,11 +25,15 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
             $updateStmt->bind_param("iii", $stockQuantity, $supplierId, $productId);
             $updateStmt->execute();
             $message = "Stock quantity updated successfully for product ID: $productId with quantity: $stockQuantity!";
+            $supUser = $_SESSION['username'] ?? "Supplier #$supplierId";
+            invex_send_telegram_channel('supplier', "[Supplier Stock Updated] $supUser updated Product #$productId available stock to $stockQuantity.");
         } else {
             $insertStmt = $con->prepare("INSERT INTO supplier_stock (supplier_id, product_id, quantity_in_stock) VALUES (?, ?, ?)");
             $insertStmt->bind_param("iii", $supplierId, $productId, $stockQuantity);
             $insertStmt->execute();
             $message = "Stock quantity added successfully for product ID: $productId with quantity: $stockQuantity!";
+            $supUser = $_SESSION['username'] ?? "Supplier #$supplierId";
+            invex_send_telegram_channel('supplier', "[Supplier Stock Added] $supUser added Product #$productId with available stock: $stockQuantity.");
         }
     }
 }
@@ -40,6 +44,8 @@ if (isset($_GET['delete_id'])) {
     $deleteStmt->bind_param("ii", $supplierId, $deleteId);
     $deleteStmt->execute();
     $message = "Stock entry deleted successfully for product ID: $deleteId!";
+    $supUser = $_SESSION['username'] ?? "Supplier #$supplierId";
+    invex_send_telegram_channel('supplier', "[Supplier Stock Removed] $supUser removed stock entry for Product #$deleteId.");
 }
 
 $productStmt = $con->prepare("SELECT * FROM product WHERE supplier_id = ?");

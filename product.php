@@ -26,6 +26,8 @@ if (isset($_POST['submit'])) {
         $last_restocked_date, $date_added);
     
         if ($stmt->execute()) {
+            $actor = $_SESSION['username'] ?? 'Staff';
+            invex_send_telegram_channel('cafe', "[Cafe Product Added] '$product_name' ($category) | Stock: $quantity_in_stock | Price: RM $price_per_unit | By: $actor");
             header('Location: /displayproduct');
             exit();
         } else {
